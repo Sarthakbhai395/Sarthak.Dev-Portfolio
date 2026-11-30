@@ -1,0 +1,169 @@
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import 'tailwindcss';
+
+@theme {
+  --color-charcoal-950: #0b0d0e;
+  --color-charcoal-900: #141719;
+  --color-charcoal-850: #191d20;
+  --color-charcoal-800: #202528;
+  --color-charcoal-700: #292f31;
+  --color-charcoal-600: #353c40;
+
+  --color-bone-50: #faf9f5;
+  --color-bone-100: #f5f5f0;
+  --color-bone-200: #dcdcd6;
+  --color-bone-400: #a1a6a6;
+  --color-bone-500: #717777;
+
+  --color-lime-accent: #d5f45b;
+  --color-lime-hover: #e1f884;
+  --color-lime-muted: #a6c23d;
+
+  --font-display: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Segoe UI', 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --text-editorial-hero: clamp(2.35rem, 5.2vw, 4.75rem);
+  --text-editorial-hero--line-height: 1.02;
+  --text-editorial-hero--letter-spacing: -0.035em;
+
+  --text-editorial-h1: clamp(1.9rem, 4vw, 3.35rem);
+  --text-editorial-h1--line-height: 1.08;
+  --text-editorial-h1--letter-spacing: -0.03em;
+
+  --text-editorial-h2: clamp(1.55rem, 2.8vw, 2.35rem);
+  --text-editorial-h2--line-height: 1.14;
+  --text-editorial-h2--letter-spacing: -0.025em;
+
+  --text-editorial-h3: clamp(1.2rem, 1.8vw, 1.5rem);
+  --text-editorial-h3--line-height: 1.25;
+  --text-editorial-h3--letter-spacing: -0.02em;
+
+  --spacing-18: 4.5rem;
+  --spacing-22: 5.5rem;
+  --spacing-30: 7.5rem;
+}
+
+:root {
+  --bg-primary: #0b0d0e;
+  --bg-elevated: #141719;
+  --bg-surface: #191d20;
+  --bg-hover: #202528;
+  --border-subtle: #292f31;
+  --border-strong: #353c40;
+  --text-primary: #f5f5f0;
+  --text-secondary: #a1a6a6;
+  --text-muted: #717777;
+  --accent-lime: #d5f45b;
+  --accent-lime-hover: #e1f884;
+  --accent-lime-dim: rgba(213, 244, 91, 0.12);
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border-subtle);
+  }
+
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-lime);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+  }
+}
+
+.container-editorial {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1320px;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .container-editorial {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-editorial {
+    padding-inline: 3rem;
+  }
+}
+
+.hairline-t {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.hairline-border {
+  border: 1px solid var(--border-subtle);
+}
+
+.editorial-surface {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
