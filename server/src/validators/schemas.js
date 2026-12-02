@@ -8,7 +8,7 @@ const safeUrlString = z
   .refine(
     (val) => {
       if (!val) return true;
-      if (val.startsWith('/uploads/')) return true;
+      if (val.startsWith('/') && !val.startsWith('//')) return true;
       try {
         const parsed = new URL(val);
         return parsed.protocol === 'http:' || parsed.protocol === 'https:';

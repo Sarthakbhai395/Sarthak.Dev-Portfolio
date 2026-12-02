@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+ import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, Expand, Github } from 'lucide-react';
 import { portfolioApi } from '@/services/portfolioApi';
@@ -205,7 +205,7 @@ export default function ProjectCaseStudyPage() {
               <img
                 src={resolveAssetUrl(project.thumbnail.url)}
                 alt={project.thumbnail.alt || `${project.title} preview`}
-                className="max-h-[480px] w-full object-cover"
+                className="max-h-[480px] w-full object-cover object-top"
               />
               <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-[2px] border border-charcoal-600 bg-charcoal-950/90 px-3 py-1.5 font-mono text-xs text-bone-100 opacity-90 group-hover:border-lime-accent group-hover:text-lime-accent">
                 <Expand className="h-3.5 w-3.5" /> Inspect

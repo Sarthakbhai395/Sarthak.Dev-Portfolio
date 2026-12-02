@@ -3,8 +3,8 @@ import { ArrowRight } from 'lucide-react';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Tag } from '@/components/ui/Tag';
 import { Button } from '@/components/ui/Button';
-import { DevLogo } from '@/components/ui/DevLogo';
 import { MotionReveal } from '@/animations/motionPrimitives';
+import sarthakAbout from '@/assets/sarthak-about.jpg';
 import { IDENTITY_DEFAULTS } from '@/constants/portfolio';
 import { resolveAssetUrl } from '@/utils/formatters';
 
@@ -19,7 +19,7 @@ export function AboutSummarySection({ settings, compact = true }) {
           'MongoDB & SQL Schema Modeling',
         ];
 
-  const profileImageUrl = resolveAssetUrl(settings?.profileImage?.url);
+  const profileImageUrl = resolveAssetUrl(settings?.profileImage?.url) || sarthakAbout;
 
   return (
     <section id="about" className="py-16 sm:py-22 hairline-t">
@@ -41,31 +41,14 @@ export function AboutSummarySection({ settings, compact = true }) {
           <div className="grid items-stretch gap-8 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <div className="editorial-surface flex h-full flex-col justify-between p-6">
-                {profileImageUrl ? (
+                <div className="overflow-hidden border border-charcoal-700 bg-charcoal-950">
                   <img
                     src={profileImageUrl}
                     alt={settings?.profileImage?.alt || settings?.fullName || 'Sarthak Bhatnagar'}
-                    className="aspect-square w-full object-cover grayscale contrast-110 transition duration-500 hover:grayscale-0"
+                    className="block h-auto w-full object-cover object-top"
                     loading="lazy"
                   />
-                ) : (
-                  <div className="flex flex-1 flex-col justify-between border border-charcoal-700 bg-charcoal-950 p-6 min-h-[220px]">
-                    <div className="flex items-center justify-between">
-                      <DevLogo size="md" showWordmark={false} />
-                      <span className="font-mono text-[11px] uppercase tracking-widest text-lime-accent">
-                        DEV // 01
-                      </span>
-                    </div>
-                    <div className="pt-8">
-                      <p className="font-display text-2xl font-semibold tracking-tight text-bone-100">
-                        {settings?.fullName || IDENTITY_DEFAULTS.fullName}
-                      </p>
-                      <p className="mt-1 font-mono text-xs text-bone-400">
-                        {settings?.professionalTitle || IDENTITY_DEFAULTS.professionalTitle}
-                      </p>
-                    </div>
-                  </div>
-                )}
+                </div>
 
                 <div className="mt-5 grid grid-cols-2 gap-4 border-t border-charcoal-700 pt-4 font-mono text-xs">
                   <div>

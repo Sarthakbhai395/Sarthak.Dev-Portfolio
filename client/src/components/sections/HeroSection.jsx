@@ -48,7 +48,30 @@ export function HeroSection({ settings }) {
   };
 
   return (
-    <section className="relative overflow-hidden py-16 sm:py-22 lg:py-26">
+    <section className="relative overflow-hidden pt-5 pb-16 sm:pt-7 sm:pb-20 lg:pt-8 lg:pb-24">
+      <div className="container-editorial">
+        <motion.div
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
+          className="mb-8 flex flex-wrap items-center justify-between gap-3 border border-charcoal-700 bg-charcoal-900/90 px-4 py-3 sm:mb-10"
+        >
+          <div className="flex flex-wrap items-center gap-2.5 text-xs">
+            <span className="inline-block h-2 w-2 rounded-full bg-lime-accent" aria-hidden="true" />
+            <span className="font-semibold text-bone-100">
+              {settings?.fullName || IDENTITY_DEFAULTS.fullName}
+            </span>
+            <span className="text-bone-500">/</span>
+            <span className="text-bone-300">Full Stack Engineer · MERN &amp; MEAN</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] text-bone-400">
+            <span className="text-lime-accent">~2 Years Industry Experience</span>
+            <span className="hidden sm:inline text-bone-500">|</span>
+            <span>REST APIs · JWT Auth · MongoDB &amp; SQL</span>
+          </div>
+        </motion.div>
+      </div>
+
       <div className="container-editorial grid items-center gap-12 lg:grid-cols-12">
         <motion.div
           variants={heroContainer}

@@ -166,6 +166,12 @@ export async function seedPortfolioDatabase({ reset = false } = {}) {
         'Live production web platform accessible at https://learntoearnlabs.com/ (detailed outcomes editable in the Admin CMS).',
       liveUrl: 'https://learntoearnlabs.com/',
       repoUrl: '',
+      thumbnail: {
+        url: '/projects/learntoearn-labs.jpg',
+        publicId: '',
+        alt: 'Learn to Earn Labs platform banner',
+        caption: 'Learn to Earn Labs',
+      },
     },
     {
       title: 'Khushburat',
@@ -203,6 +209,12 @@ export async function seedPortfolioDatabase({ reset = false } = {}) {
         'Live production storefront accessible at https://khushburat.com/ (additional details configurable in the Admin CMS).',
       liveUrl: 'https://khushburat.com/',
       repoUrl: '',
+      thumbnail: {
+        url: '/projects/khushburat.jpg',
+        publicId: '',
+        alt: 'Khushburat e-commerce storefront banner',
+        caption: 'Khushburat',
+      },
     },
     {
       title: 'WishStone',
@@ -240,6 +252,12 @@ export async function seedPortfolioDatabase({ reset = false } = {}) {
         'Live production storefront accessible at https://www.wishstone.in/ (editable via the Admin CMS).',
       liveUrl: 'https://www.wishstone.in/',
       repoUrl: '',
+      thumbnail: {
+        url: '/projects/wishstone.jpg',
+        publicId: '',
+        alt: 'WishStone mindful rituals storefront banner',
+        caption: 'WishStone',
+      },
     },
   ];
 
