@@ -1,5 +1,7 @@
+import { motion } from 'framer-motion';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { StaggerGrid, StaggerItem } from '@/animations/motionPrimitives';
+import { useMotionPreference } from '@/hooks/useMotionPreference';
 
 const DEFAULT_PROCESS = [
   {
@@ -35,11 +37,12 @@ const DEFAULT_PROCESS = [
 ];
 
 export function ProcessSection({ settings }) {
+  const { reducedMotion } = useMotionPreference();
   const steps =
     settings?.developmentProcess?.length > 0 ? settings.developmentProcess : DEFAULT_PROCESS;
 
   return (
-    <section id="process" className="py-16 sm:py-22 hairline-t">
+    <section id="process" className="py-14 sm:py-20 lg:py-22 hairline-t">
       <div className="container-editorial">
         <SectionHeader
           index="06"
@@ -54,13 +57,25 @@ export function ProcessSection({ settings }) {
               key={step.stepNumber || idx}
               className={`flex ${idx === steps.length - 1 && steps.length % 2 === 1 ? 'sm:col-span-2 lg:col-span-1' : ''}`}
             >
-              <div className="w-full bg-charcoal-950 p-6 space-y-4">
+              <motion.div
+                whileHover={reducedMotion ? undefined : { backgroundColor: '#121519', y: -2 }}
+                transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                className="group relative w-full space-y-4 overflow-hidden bg-charcoal-950 p-5 sm:p-6"
+              >
+                {!reducedMotion && (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-lime-accent transition-transform duration-300 group-hover:scale-x-100"
+                  />
+                )}
                 <span className="inline-block font-mono text-xs font-medium text-lime-accent">
                   {step.stepNumber || String(idx + 1).padStart(2, '0')} /
                 </span>
-                <h3 className="font-display text-base font-semibold text-bone-100">{step.title}</h3>
+                <h3 className="font-display text-base font-semibold text-bone-100 transition-colors group-hover:text-lime-accent">
+                  {step.title}
+                </h3>
                 <p className="text-xs leading-relaxed text-bone-400">{step.description}</p>
-              </div>
+              </motion.div>
             </StaggerItem>
           ))}
         </StaggerGrid>

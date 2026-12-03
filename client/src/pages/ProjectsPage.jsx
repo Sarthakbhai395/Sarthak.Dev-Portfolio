@@ -3,6 +3,7 @@ import { Search, SlidersHorizontal, X } from 'lucide-react';
 import { portfolioApi } from '@/services/portfolioApi';
 import { extractErrorMessage } from '@/services/apiClient';
 import { ProjectCard } from '@/components/sections/FeaturedProjectsSection';
+import { StaggerGrid } from '@/animations/motionPrimitives';
 import { SectionSkeleton } from '@/components/ui/Skeleton';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { Button } from '@/components/ui/Button';
@@ -116,7 +117,7 @@ export default function ProjectsPage() {
                     setSelectedCategory(cat);
                     setPage(1);
                   }}
-                  className={`rounded-[2px] border px-3.5 py-1.5 font-mono text-xs transition-colors ${
+                  className={`min-h-[38px] rounded-[2px] border px-3.5 py-1.5 font-mono text-xs transition-colors ${
                     active
                       ? 'border-lime-accent bg-lime-accent text-charcoal-950 font-semibold'
                       : 'border-charcoal-700 bg-charcoal-900 text-bone-300 hover:border-charcoal-500'
@@ -134,7 +135,7 @@ export default function ProjectsPage() {
                 setPage(1);
               }}
               aria-pressed={featuredOnly}
-              className={`inline-flex items-center gap-1.5 rounded-[2px] border px-3.5 py-1.5 font-mono text-xs transition-colors ${
+              className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-[2px] border px-3.5 py-1.5 font-mono text-xs transition-colors ${
                 featuredOnly
                   ? 'border-lime-accent/60 bg-lime-accent/15 text-lime-accent'
                   : 'border-charcoal-700 bg-charcoal-900 text-bone-400 hover:text-bone-100'
@@ -188,14 +189,14 @@ export default function ProjectsPage() {
           </div>
         ) : (
           <>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <StaggerGrid className="grid items-stretch gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
               {projects.map((project, idx) => (
                 <ProjectCard key={project._id || project.slug} project={project} index={idx} />
               ))}
-            </div>
+            </StaggerGrid>
 
             {meta.totalPages > 1 && (
-              <div className="flex items-center justify-between pt-6 hairline-t">
+              <div className="flex flex-col items-start justify-between gap-3 pt-6 hairline-t sm:flex-row sm:items-center">
                 <span className="font-mono text-xs text-bone-400">
                   Page {meta.page} of {meta.totalPages} ({meta.total} projects)
                 </span>

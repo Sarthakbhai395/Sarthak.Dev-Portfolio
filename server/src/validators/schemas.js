@@ -82,6 +82,7 @@ export const projectUpdateSchema = projectInputSchema.partial();
 
 export const experienceInputSchema = z.object({
   company: z.string().trim().min(2).max(150),
+  organizationImage: imageItemSchema.optional(),
   role: z.string().trim().min(2).max(120),
   location: z.string().trim().max(120).optional().default(''),
   employmentType: z.string().trim().max(60).optional().default('Full-Time'),

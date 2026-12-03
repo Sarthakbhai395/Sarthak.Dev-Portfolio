@@ -178,7 +178,7 @@ export function CommandPalette() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.16 }}
-          className="fixed inset-0 z-[70] flex items-start justify-center bg-charcoal-950/80 px-4 pt-20 backdrop-blur-sm"
+          className="fixed inset-0 z-[70] flex items-start justify-center bg-charcoal-950/80 px-4 pt-12 backdrop-blur-sm sm:pt-20"
           onClick={() => dispatch(setCommandPaletteOpen(false))}
         >
           <motion.div
@@ -213,7 +213,7 @@ export function CommandPalette() {
               </button>
             </div>
 
-            <div className="max-h-80 overflow-y-auto py-2">
+            <div className="max-h-[min(20rem,55vh)] overflow-y-auto py-2">
               {items.length === 0 ? (
                 <p className="px-4 py-8 text-center text-sm text-bone-400">
                   No matching routes, projects, or actions found.

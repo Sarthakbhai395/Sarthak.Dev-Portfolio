@@ -13,6 +13,8 @@ import { splitCommas, splitLines } from '@/utils/formatters';
 
 const EMPTY_EXP = {
   company: '',
+  organizationImageUrl: '',
+  organizationImageAlt: '',
   role: 'Full Stack Developer',
   location: 'India',
   startDateLabel: '',
@@ -59,6 +61,8 @@ export default function AdminExperiencePage() {
     setEditingId(item._id);
     setForm({
       company: item.company || '',
+      organizationImageUrl: item.organizationImage?.url || '',
+      organizationImageAlt: item.organizationImage?.alt || '',
       role: item.role || '',
       location: item.location || '',
       startDateLabel: item.startDateLabel || '',
@@ -80,6 +84,11 @@ export default function AdminExperiencePage() {
     try {
       const payload = {
         company: form.company.trim(),
+        organizationImage: {
+          url: form.organizationImageUrl.trim(),
+          publicId: '',
+          alt: form.organizationImageAlt.trim(),
+        },
         role: form.role.trim(),
         location: form.location.trim(),
         startDateLabel: form.startDateLabel.trim(),
@@ -146,6 +155,22 @@ export default function AdminExperiencePage() {
               required
               value={form.role}
               onChange={(e) => setForm((f) => ({ ...f, role: e.target.value }))}
+            />
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <AdminInput
+              id="exp-org-img"
+              label="Company Logo / Image URL"
+              placeholder="/organizations/dreamflute-production.jpg"
+              value={form.organizationImageUrl}
+              onChange={(e) => setForm((f) => ({ ...f, organizationImageUrl: e.target.value }))}
+            />
+            <AdminInput
+              id="exp-org-alt"
+              label="Company Image Alt Text"
+              placeholder="Company logo"
+              value={form.organizationImageAlt}
+              onChange={(e) => setForm((f) => ({ ...f, organizationImageAlt: e.target.value }))}
             />
           </div>
           <div className="grid gap-4 sm:grid-cols-4">

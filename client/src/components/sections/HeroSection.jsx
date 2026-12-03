@@ -5,6 +5,8 @@ import { EDITORIAL_EASE, IDENTITY_DEFAULTS } from '@/constants/portfolio';
 import sarthakPortrait from '@/assets/sarthak-portrait.jpg';
 import { isSafeHttpUrl, resolveAssetUrl } from '@/utils/formatters';
 import { portfolioApi } from '@/services/portfolioApi';
+import { AmbientHeroField, FloatingPortraitFrame } from '@/animations/motionPrimitives';
+import { useMotionPreference } from '@/hooks/useMotionPreference';
 
 const CORE_TECH_BADGES = [
   'MERN Stack',
@@ -19,21 +21,24 @@ const heroContainer = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.08,
+      staggerChildren: 0.085,
+      delayChildren: 0.05,
     },
   },
 };
 
 const heroItem = {
-  hidden: { opacity: 0, y: 18 },
+  hidden: { opacity: 0, y: 20, scale: 0.985 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.55, ease: EDITORIAL_EASE },
+    scale: 1,
+    transition: { duration: 0.6, ease: EDITORIAL_EASE },
   },
 };
 
 export function HeroSection({ settings }) {
+  const { reducedMotion } = useMotionPreference();
   const githubUrl = isSafeHttpUrl(settings?.socialLinks?.github)
     ? settings.socialLinks.github
     : IDENTITY_DEFAULTS.githubUrl;
@@ -48,143 +53,204 @@ export function HeroSection({ settings }) {
   };
 
   return (
-    <section className="relative overflow-hidden pt-5 pb-16 sm:pt-7 sm:pb-20 lg:pt-8 lg:pb-24">
+    <section className="relative overflow-hidden pt-5 pb-14 sm:pt-7 sm:pb-20 lg:pt-8 lg:pb-24">
+      <AmbientHeroField />
+
       <div className="container-editorial">
         <motion.div
-          initial={{ opacity: 0, y: -8 }}
+          initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
-          className="mb-8 flex flex-wrap items-center justify-between gap-3 border border-charcoal-700 bg-charcoal-900/90 px-4 py-3 sm:mb-10"
+          transition={{ duration: 0.5, ease: EDITORIAL_EASE }}
+          className="mb-7 flex flex-col gap-2 border border-charcoal-700 bg-charcoal-900/85 px-3.5 py-2.5 backdrop-blur-sm sm:mb-10 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-4 sm:py-3"
         >
-          <div className="flex flex-wrap items-center gap-2.5 text-xs">
-            <span className="inline-block h-2 w-2 rounded-full bg-lime-accent" aria-hidden="true" />
+          <div className="flex flex-wrap items-center gap-2 text-xs sm:gap-2.5">
+            <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+              {!reducedMotion && (
+                <motion.span
+                  animate={{ scale: [1, 2, 1], opacity: [0.75, 0, 0.75] }}
+                  transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
+                  className="absolute inline-flex h-full w-full rounded-full bg-lime-accent"
+                />
+              )}
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-lime-accent" />
+            </span>
             <span className="font-semibold text-bone-100">
               {settings?.fullName || IDENTITY_DEFAULTS.fullName}
             </span>
             <span className="text-bone-500">/</span>
             <span className="text-bone-300">Full Stack Engineer · MERN &amp; MEAN</span>
           </div>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] text-bone-400">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-bone-400 sm:gap-x-4">
             <span className="text-lime-accent">~2 Years Industry Experience</span>
-            <span className="hidden sm:inline text-bone-500">|</span>
+            <span className="hidden text-bone-500 sm:inline">|</span>
             <span>REST APIs · JWT Auth · MongoDB &amp; SQL</span>
           </div>
         </motion.div>
       </div>
 
-      <div className="container-editorial grid items-center gap-12 lg:grid-cols-12">
+      <div className="container-editorial grid items-center gap-10 md:grid-cols-12 md:gap-8 lg:gap-12">
         <motion.div
           variants={heroContainer}
           initial="hidden"
           animate="visible"
-          className="space-y-7 lg:col-span-7"
+          className="space-y-6 sm:space-y-7 md:col-span-7"
         >
-          <motion.div variants={heroItem} className="flex flex-wrap items-center gap-2.5">
+          <motion.div variants={heroItem} className="flex flex-wrap items-center gap-2 sm:gap-2.5">
             {CORE_TECH_BADGES.map((tech, idx) => (
               <motion.span
                 key={tech}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.05 * idx, ease: EDITORIAL_EASE }}
-                whileHover={{ y: -2, scale: 1.03 }}
-                className="inline-flex items-center rounded-[2px] border border-lime-accent bg-lime-accent px-3 py-1.5 text-xs font-semibold tracking-wide text-black shadow-sm select-none"
+                initial={{ opacity: 0, y: 12, scale: 0.94 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 0.45, delay: 0.055 * idx, ease: EDITORIAL_EASE }}
+                whileHover={
+                  reducedMotion
+                    ? undefined
+                    : { y: -3, scale: 1.04, transition: { type: 'spring', stiffness: 420, damping: 20 } }
+                }
+                whileTap={reducedMotion ? undefined : { scale: 0.97 }}
+                className="group/pill relative inline-flex items-center overflow-hidden rounded-[2px] border border-lime-accent bg-lime-accent px-2.5 py-1 text-[11px] font-semibold tracking-wide text-black shadow-sm select-none sm:px-3 sm:py-1.5 sm:text-xs"
               >
-                {tech}
+                {!reducedMotion && (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/45 to-transparent transition-transform duration-700 group-hover/pill:translate-x-full"
+                  />
+                )}
+                <span className="relative z-10">{tech}</span>
               </motion.span>
             ))}
           </motion.div>
 
-          <motion.div variants={heroItem} className="space-y-3">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-lime-accent">
+          <motion.div variants={heroItem} className="space-y-2.5 sm:space-y-3">
+            <motion.p
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5, delay: 0.14, ease: EDITORIAL_EASE }}
+              className="font-mono text-xs uppercase tracking-[0.2em] text-lime-accent"
+            >
               {settings?.fullName || IDENTITY_DEFAULTS.fullName}
-            </p>
-            <h1 className="font-display text-editorial-hero font-semibold text-bone-50">
-              {settings?.heroHeadline || IDENTITY_DEFAULTS.professionalTitle}
-            </h1>
+            </motion.p>
+            <div className="overflow-hidden">
+              <motion.h1
+                initial={{ opacity: 0, y: 28 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.68, delay: 0.18, ease: EDITORIAL_EASE }}
+                className="font-display text-editorial-hero font-semibold text-bone-50"
+              >
+                {settings?.heroHeadline || IDENTITY_DEFAULTS.professionalTitle}
+              </motion.h1>
+            </div>
           </motion.div>
 
           <motion.p
             variants={heroItem}
-            className="max-w-2xl text-base leading-relaxed text-bone-400 sm:text-lg"
+            className="max-w-2xl text-sm leading-relaxed text-bone-400 sm:text-base lg:text-lg"
           >
             {settings?.introSummary || IDENTITY_DEFAULTS.summary}
           </motion.p>
 
-          <motion.div variants={heroItem} className="space-y-3 pt-1">
-            <div className="flex flex-wrap items-center gap-3">
-              <Button to="/projects" variant="primary" size="lg">
-                Explore Selected Work
-                <ArrowDownRight className="h-4 w-4" />
-              </Button>
+          <motion.div variants={heroItem} className="space-y-3.5 pt-1">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+              <motion.div
+                whileHover={reducedMotion ? undefined : { y: -2, scale: 1.02 }}
+                whileTap={reducedMotion ? undefined : { scale: 0.98 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 24 }}
+              >
+                <Button to="/projects" variant="primary" size="lg" className="min-h-[44px]">
+                  Explore Selected Work
+                  <ArrowDownRight className="h-4 w-4" />
+                </Button>
+              </motion.div>
 
-              <Button to="/resume" variant="secondary" size="lg">
-                <FileText className="h-4 w-4" />
-                Resume
-              </Button>
+              <motion.div
+                whileHover={reducedMotion ? undefined : { y: -2 }}
+                whileTap={reducedMotion ? undefined : { scale: 0.98 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 24 }}
+              >
+                <Button to="/resume" variant="secondary" size="lg" className="min-h-[44px]">
+                  <FileText className="h-4 w-4" />
+                  Resume
+                </Button>
+              </motion.div>
 
-              <a
+              <motion.a
+                whileHover={reducedMotion ? undefined : { y: -2 }}
+                whileTap={reducedMotion ? undefined : { scale: 0.98 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 24 }}
                 href={portfolioApi.getResumeDownloadUrl()}
                 onClick={handleResumeDownload}
-                className="inline-flex h-12 items-center gap-2 rounded-[2px] border border-charcoal-700 bg-charcoal-900/60 px-5 text-sm text-bone-300 transition-colors hover:border-lime-accent hover:text-lime-accent"
+                className="inline-flex h-12 min-h-[44px] items-center gap-2 rounded-[2px] border border-charcoal-700 bg-charcoal-900/60 px-4 text-sm text-bone-300 transition-colors hover:border-lime-accent hover:text-lime-accent sm:px-5"
               >
                 <Download className="h-4 w-4" />
                 PDF
-              </a>
+              </motion.a>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
               <motion.a
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.98 }}
+                whileHover={
+                  reducedMotion
+                    ? undefined
+                    : { y: -3, scale: 1.02, transition: { type: 'spring', stiffness: 400, damping: 22 } }
+                }
+                whileTap={reducedMotion ? undefined : { scale: 0.97 }}
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 items-center gap-2 rounded-[2px] border border-[#4B5563] bg-gradient-to-r from-[#0B0D0E] via-[#1F242D] to-[#374151] px-4 text-xs font-semibold tracking-wide text-[#F5F5F0] transition-colors hover:border-[#9CA3AF]"
+                className="inline-flex h-11 min-h-[44px] items-center gap-2 rounded-[2px] border border-[#4B5563] bg-gradient-to-r from-[#0B0D0E] via-[#1F242D] to-[#374151] px-3.5 text-xs font-semibold tracking-wide text-[#F5F5F0] transition-colors hover:border-[#9CA3AF] sm:px-4"
               >
-                <Github className="h-4 w-4 text-[#D1D5DB]" />
+                <Github className="h-4 w-4 shrink-0 text-[#D1D5DB]" />
                 <span>GitHub</span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-[#9CA3AF]" />
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#9CA3AF]" />
               </motion.a>
 
               <motion.a
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.98 }}
+                whileHover={
+                  reducedMotion
+                    ? undefined
+                    : { y: -3, scale: 1.02, transition: { type: 'spring', stiffness: 400, damping: 22 } }
+                }
+                whileTap={reducedMotion ? undefined : { scale: 0.97 }}
                 href={linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 items-center gap-2 rounded-[2px] border border-[#0A66C2] bg-gradient-to-r from-[#FFFFFF] via-[#E0F2FE] to-[#BAE6FD] px-4 text-xs font-semibold tracking-wide text-[#0A66C2] transition-opacity hover:opacity-95"
+                className="inline-flex h-11 min-h-[44px] items-center gap-2 rounded-[2px] border border-[#0A66C2] bg-gradient-to-r from-[#FFFFFF] via-[#E0F2FE] to-[#BAE6FD] px-3.5 text-xs font-semibold tracking-wide text-[#0A66C2] transition-opacity hover:opacity-95 sm:px-4"
               >
-                <Linkedin className="h-4 w-4" />
+                <Linkedin className="h-4 w-4 shrink-0" />
                 <span>LinkedIn</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
               </motion.a>
 
               <motion.a
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.98 }}
+                whileHover={
+                  reducedMotion
+                    ? undefined
+                    : { y: -3, scale: 1.02, transition: { type: 'spring', stiffness: 400, damping: 22 } }
+                }
+                whileTap={reducedMotion ? undefined : { scale: 0.97 }}
                 href={`mailto:${contactEmail}`}
-                className="inline-flex h-11 items-center gap-2 rounded-[2px] border border-[#EA4335] bg-gradient-to-r from-[#FFFFFF] via-[#FEE2E2] to-[#FECACA] px-4 text-xs font-semibold tracking-wide text-[#B91C1C] transition-opacity hover:opacity-95"
+                className="inline-flex h-11 min-h-[44px] max-w-full items-center gap-2 rounded-[2px] border border-[#EA4335] bg-gradient-to-r from-[#FFFFFF] via-[#FEE2E2] to-[#FECACA] px-3.5 text-xs font-semibold tracking-wide text-[#B91C1C] transition-opacity hover:opacity-95 sm:px-4"
               >
-                <Mail className="h-4 w-4" />
-                <span>{contactEmail}</span>
+                <Mail className="h-4 w-4 shrink-0" />
+                <span className="truncate">{contactEmail}</span>
               </motion.a>
             </div>
           </motion.div>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.16, ease: EDITORIAL_EASE }}
-          className="flex justify-center lg:col-span-5 lg:justify-end"
+          initial={{ opacity: 0, y: 26, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.72, delay: 0.16, ease: EDITORIAL_EASE }}
+          className="flex justify-center md:col-span-5 md:justify-end"
         >
-          <div className="editorial-surface w-full max-w-[340px] overflow-hidden">
+          <FloatingPortraitFrame className="w-full max-w-[280px] sm:max-w-[320px] md:max-w-full lg:max-w-[350px]">
             <img
               src={portraitUrl}
               alt={settings?.profileImage?.alt || 'Sarthak Bhatnagar portrait'}
-              className="block h-auto w-full"
+              className="block aspect-[4/5] w-full object-cover object-top transition-transform duration-700 group-hover/portrait:scale-[1.02]"
             />
-          </div>
+          </FloatingPortraitFrame>
         </motion.div>
       </div>
     </section>

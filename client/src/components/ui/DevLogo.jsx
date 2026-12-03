@@ -9,13 +9,13 @@ export function DevLogo({
   highlight = false,
   className = '',
 }) {
-  const boxSize = size === 'sm' ? 'h-9 w-9' : 'h-10 w-10';
+  const boxSize = size === 'sm' ? 'h-9 w-9' : 'h-9 w-9 sm:h-10 sm:w-10';
 
   return (
-    <span className={cn('group inline-flex items-center gap-3 select-none', className)}>
+    <span className={cn('group inline-flex min-w-0 items-center gap-2.5 select-none sm:gap-3', className)}>
       <motion.span
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.96 }}
+        whileHover={{ scale: 1.06, rotate: -2 }}
+        whileTap={{ scale: 0.95 }}
         transition={{ type: 'spring', stiffness: 420, damping: 24 }}
         className={cn(
           'relative flex shrink-0 items-center justify-center overflow-hidden rounded-[2px] border border-charcoal-600 bg-[#0E1318] p-0.5 transition-colors group-hover:border-lime-accent',
@@ -30,11 +30,11 @@ export function DevLogo({
       </motion.span>
 
       {showWordmark && (
-        <span className="flex flex-col leading-tight">
+        <span className="flex min-w-0 flex-col leading-tight">
           <span className="flex items-center gap-0.5 font-display tracking-tight">
             <span
               className={cn(
-                highlight ? 'text-base font-bold text-bone-50' : 'text-sm font-semibold text-bone-100'
+                highlight ? 'text-sm font-bold text-bone-50 sm:text-base' : 'text-sm font-semibold text-bone-100'
               )}
             >
               sarthak
@@ -42,7 +42,7 @@ export function DevLogo({
             <span
               className={cn(
                 'font-mono font-bold text-lime-accent',
-                highlight ? 'text-sm' : 'text-xs'
+                highlight ? 'text-xs sm:text-sm' : 'text-xs'
               )}
             >
               .dev
@@ -51,9 +51,9 @@ export function DevLogo({
           {subtitle && (
             <span
               className={cn(
-                'font-mono uppercase tracking-[0.16em]',
+                'truncate font-mono uppercase tracking-[0.12em] sm:tracking-[0.16em]',
                 highlight
-                  ? 'mt-0.5 text-[11px] font-semibold text-lime-accent'
+                  ? 'mt-0.5 text-[10px] font-semibold text-lime-accent sm:text-[11px]'
                   : 'text-[10px] text-bone-500'
               )}
             >

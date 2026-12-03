@@ -214,7 +214,7 @@ export function DeveloperTerminal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="flex h-[460px] w-full max-w-2xl flex-col overflow-hidden rounded-[2px] border border-charcoal-600 bg-charcoal-950 shadow-2xl"
+            className="flex h-[min(460px,78vh)] w-full max-w-2xl flex-col overflow-hidden rounded-[2px] border border-charcoal-600 bg-charcoal-950 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-charcoal-700 bg-charcoal-900 px-4 py-2.5">

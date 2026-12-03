@@ -32,8 +32,8 @@ export default function ResumePage() {
         ogImage={seo.ogImage}
       />
 
-      <div className="container-editorial space-y-10">
-        <div className="flex flex-col gap-6 pb-8 hairline-b md:flex-row md:items-end md:justify-between">
+      <div className="container-editorial space-y-8 sm:space-y-10">
+        <div className="flex flex-col gap-5 pb-7 hairline-b md:flex-row md:items-end md:justify-between sm:gap-6 sm:pb-8">
           <div className="space-y-3">
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-lime-accent">
               04 / Curriculum Vitae
@@ -49,17 +49,17 @@ export default function ResumePage() {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-2.5 sm:gap-3">
             <a
               href={downloadEndpoint}
               onClick={handleDownloadClick}
-              className="inline-flex h-11 items-center gap-2 rounded-[2px] border border-lime-accent bg-lime-accent px-5 text-sm font-semibold text-charcoal-950 transition-colors hover:bg-lime-hover"
+              className="inline-flex h-11 min-h-[44px] items-center justify-center gap-2 rounded-[2px] border border-lime-accent bg-lime-accent px-5 text-sm font-semibold text-charcoal-950 transition-colors hover:bg-lime-hover"
             >
               <Download className="h-4 w-4" />
               Download PDF
             </a>
             {resumeUrl && (
-              <Button href={resumeUrl} target="_blank" rel="noopener noreferrer" variant="secondary">
+              <Button href={resumeUrl} target="_blank" rel="noopener noreferrer" variant="secondary" className="min-h-[44px]">
                 Open Raw PDF <ExternalLink className="h-4 w-4" />
               </Button>
             )}
@@ -74,12 +74,12 @@ export default function ResumePage() {
                   data={resumeUrl}
                   type="application/pdf"
                   aria-label="Sarthak Bhatnagar Resume PDF Preview"
-                  className="h-[680px] w-full bg-charcoal-900"
+                  className="h-[440px] w-full bg-charcoal-900 sm:h-[560px] lg:h-[680px]"
                 >
                   <iframe
                     title="Sarthak Bhatnagar Resume PDF"
                     src={resumeUrl}
-                    className="h-[680px] w-full border-0"
+                    className="h-[440px] w-full border-0 sm:h-[560px] lg:h-[680px]"
                   />
                 </object>
               ) : (

@@ -24,21 +24,21 @@
   --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'Segoe UI', 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  --text-editorial-hero: clamp(2.35rem, 5.2vw, 4.75rem);
-  --text-editorial-hero--line-height: 1.02;
-  --text-editorial-hero--letter-spacing: -0.035em;
+  --text-editorial-hero: clamp(1.95rem, 5vw, 4.75rem);
+  --text-editorial-hero--line-height: 1.04;
+  --text-editorial-hero--letter-spacing: -0.03em;
 
-  --text-editorial-h1: clamp(1.9rem, 4vw, 3.35rem);
+  --text-editorial-h1: clamp(1.75rem, 3.9vw, 3.35rem);
   --text-editorial-h1--line-height: 1.08;
-  --text-editorial-h1--letter-spacing: -0.03em;
+  --text-editorial-h1--letter-spacing: -0.025em;
 
-  --text-editorial-h2: clamp(1.55rem, 2.8vw, 2.35rem);
-  --text-editorial-h2--line-height: 1.14;
-  --text-editorial-h2--letter-spacing: -0.025em;
+  --text-editorial-h2: clamp(1.4rem, 2.7vw, 2.35rem);
+  --text-editorial-h2--line-height: 1.16;
+  --text-editorial-h2--letter-spacing: -0.02em;
 
-  --text-editorial-h3: clamp(1.2rem, 1.8vw, 1.5rem);
+  --text-editorial-h3: clamp(1.125rem, 1.8vw, 1.5rem);
   --text-editorial-h3--line-height: 1.25;
-  --text-editorial-h3--letter-spacing: -0.02em;
+  --text-editorial-h3--letter-spacing: -0.015em;
 
   --spacing-18: 4.5rem;
   --spacing-22: 5.5rem;
@@ -67,13 +67,15 @@
     border-color: var(--border-subtle);
   }
 
-  html {
+  html,
+  body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
   }
 
   h1,
@@ -107,12 +109,18 @@
   margin-inline: auto;
   width: 100%;
   max-width: 1320px;
-  padding-inline: 1.25rem;
+  padding-inline: 1rem;
 }
 
 @media (min-width: 640px) {
   .container-editorial {
-    padding-inline: 2rem;
+    padding-inline: 1.75rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .container-editorial {
+    padding-inline: 2.25rem;
   }
 }
 

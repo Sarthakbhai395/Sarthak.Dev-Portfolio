@@ -8,6 +8,11 @@ const experienceSchema = new mongoose.Schema(
       trim: true,
       maxlength: 150,
     },
+    organizationImage: {
+      url: { type: String, trim: true, default: '' },
+      publicId: { type: String, trim: true, default: '' },
+      alt: { type: String, trim: true, default: '' },
+    },
     role: {
       type: String,
       required: true,

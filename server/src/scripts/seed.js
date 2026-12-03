@@ -275,6 +275,11 @@ export async function seedPortfolioDatabase({ reset = false } = {}) {
     await Experience.insertMany([
       {
         company: 'Dream Flute Production Pvt. Ltd.',
+        organizationImage: {
+          url: '/organizations/dreamflute-production.jpg',
+          publicId: '',
+          alt: 'Dream Flute Production Pvt. Ltd. logo',
+        },
         role: 'Full Stack Developer',
         location: 'India',
         employmentType: 'Full-Time',
@@ -299,6 +304,11 @@ export async function seedPortfolioDatabase({ reset = false } = {}) {
       },
       {
         company: '9Pages Tech Solutions Pvt. Ltd.',
+        organizationImage: {
+          url: '/organizations/ninepages-tech.png',
+          publicId: '',
+          alt: '9Pages Tech Solutions Pvt. Ltd. logo',
+        },
         role: 'Full Stack Developer',
         location: 'India',
         employmentType: 'Full-Time',

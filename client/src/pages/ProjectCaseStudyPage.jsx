@@ -205,7 +205,7 @@ export default function ProjectCaseStudyPage() {
               <img
                 src={resolveAssetUrl(project.thumbnail.url)}
                 alt={project.thumbnail.alt || `${project.title} preview`}
-                className="max-h-[480px] w-full object-cover object-top"
+                className="max-h-[260px] w-full object-cover object-top sm:max-h-[380px] lg:max-h-[480px]"
               />
               <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-[2px] border border-charcoal-600 bg-charcoal-950/90 px-3 py-1.5 font-mono text-xs text-bone-100 opacity-90 group-hover:border-lime-accent group-hover:text-lime-accent">
                 <Expand className="h-3.5 w-3.5" /> Inspect
@@ -254,7 +254,7 @@ export default function ProjectCaseStudyPage() {
                     <img
                       src={resolveAssetUrl(img.url)}
                       alt={img.alt || `${project.title} screenshot ${idx + 1}`}
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                       loading="lazy"
                     />
                   </div>
