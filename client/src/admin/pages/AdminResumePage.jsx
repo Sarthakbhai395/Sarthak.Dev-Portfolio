@@ -52,7 +52,11 @@ export default function AdminResumePage() {
     }
   };
 
-  const previewUrl = resolveAssetUrl(resume?.url);
+  const rawPreviewUrl = resolveAssetUrl(resume?.url);
+  const previewUrl =
+    rawPreviewUrl && resume?.updatedAt && rawPreviewUrl.startsWith('/')
+      ? `${rawPreviewUrl}?v=${new Date(resume.updatedAt).getTime()}`
+      : rawPreviewUrl;
 
   return (
     <div className="space-y-6">
@@ -91,6 +95,7 @@ export default function AdminResumePage() {
         </div>
         <a
           href={portfolioApi.getResumeDownloadUrl()}
+          download={resume?.filename || 'Sarthak-Bhatnagar-Resume.pdf'}
           className="inline-flex items-center gap-2 rounded-[2px] border border-charcoal-600 px-3.5 py-2 text-xs text-bone-200 hover:border-lime-accent hover:text-lime-accent"
         >
           <Download className="h-3.5 w-3.5" /> Test Download Endpoint

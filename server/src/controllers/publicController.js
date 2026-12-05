@@ -212,27 +212,38 @@ export const trackPublicAnalyticsEvent = asyncHandler(async (req, res) => {
 export const downloadResume = asyncHandler(async (_req, res) => {
   const settings = await SiteSetting.findOne({ key: 'default' }).lean();
   const resume = settings?.resume;
+  const canonicalResumeAsset = path.resolve(UPLOADS_ROOT, '../assets/sarthak-bhatnagar-resume.pdf');
+  const downloadFilename = resume?.filename || 'Sarthak-Bhatnagar-Resume.pdf';
 
-  if (!resume?.url) {
-    throw new ApiError(404, 'No resume is currently published.');
-  }
+  res.setHeader('Cache-Control', 'no-store');
 
   AnalyticsEvent.create({
     eventType: 'resume_download',
     path: '/resume',
   }).catch(() => null);
 
-  if (resume.url.startsWith('https://') || resume.url.startsWith('http://')) {
+  if (resume?.url && (resume.url.startsWith('https://') || resume.url.startsWith('http://'))) {
     return res.redirect(resume.url);
   }
 
-  if (resume.url.startsWith('/uploads/')) {
+  if (resume?.url && resume.url.startsWith('/uploads/')) {
     const rel = resume.url.replace(/^\/uploads\//, '');
     const filePath = path.resolve(UPLOADS_ROOT, rel);
-    if (!filePath.startsWith(UPLOADS_ROOT + path.sep) || !fs.existsSync(filePath)) {
-      throw new ApiError(404, 'Resume PDF file was not found on server.');
+    if (filePath.startsWith(UPLOADS_ROOT + path.sep) && fs.existsSync(filePath)) {
+      return res.download(filePath, downloadFilename);
     }
-    return res.download(filePath, 'Sarthak-Bhatnagar-Resume.pdf');
+    if (fs.existsSync(canonicalResumeAsset)) {
+      return res.download(canonicalResumeAsset, downloadFilename);
+    }
+    throw new ApiError(404, 'Resume PDF file was not found on server.');
+  }
+
+  if (fs.existsSync(canonicalResumeAsset)) {
+    return res.download(canonicalResumeAsset, downloadFilename);
+  }
+
+  if (!resume?.url) {
+    throw new ApiError(404, 'No resume is currently published.');
   }
 
   throw new ApiError(404, 'Resume download path is invalid.');

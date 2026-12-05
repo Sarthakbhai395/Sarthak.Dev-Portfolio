@@ -15,8 +15,16 @@ export default function ResumePage() {
       'View and download the latest resume of Sarthak Bhatnagar, Full Stack Developer (MERN & MEAN).',
   });
 
-  const resumeUrl = resolveAssetUrl(settings?.resume?.url);
+  const baseResumeUrl = resolveAssetUrl(settings?.resume?.url) || '/sarthak-bhatnagar-resume.pdf';
+  const versionTag = settings?.resume?.updatedAt
+    ? new Date(settings.resume.updatedAt).getTime()
+    : null;
+  const resumeUrl =
+    baseResumeUrl && versionTag && baseResumeUrl.startsWith('/')
+      ? `${baseResumeUrl}?v=${versionTag}`
+      : baseResumeUrl;
   const downloadEndpoint = portfolioApi.getResumeDownloadUrl();
+  const downloadFilename = settings?.resume?.filename || 'Sarthak-Bhatnagar-Resume.pdf';
 
   const handleDownloadClick = () => {
     portfolioApi.trackEvent({ eventType: 'resume_download', path: '/resume' });
@@ -52,6 +60,7 @@ export default function ResumePage() {
           <div className="flex flex-wrap gap-2.5 sm:gap-3">
             <a
               href={downloadEndpoint}
+              download={downloadFilename}
               onClick={handleDownloadClick}
               className="inline-flex h-11 min-h-[44px] items-center justify-center gap-2 rounded-[2px] border border-lime-accent bg-lime-accent px-5 text-sm font-semibold text-charcoal-950 transition-colors hover:bg-lime-hover"
             >

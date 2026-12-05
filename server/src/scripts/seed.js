@@ -1,4 +1,5 @@
 import bcrypt from 'bcryptjs';
+import fs from 'node:fs';
 import path from 'node:path';
 import { env } from '../config/env.js';
 import { connectDatabase, disconnectDatabase } from '../config/db.js';
@@ -47,9 +48,15 @@ export async function seedPortfolioDatabase({ reset = false } = {}) {
     { upsert: true, new: true }
   );
 
-  // 2. Generate default verifiable PDF resume if not already uploaded
+  // 2. Provision canonical user PDF resume (or generate fallback if canonical asset absent)
   const defaultResumePath = path.join(UPLOADS_ROOT, 'resumes', 'sarthak-bhatnagar-resume.pdf');
-  await generateDefaultResumePdf(defaultResumePath);
+  const canonicalResumeAsset = path.resolve(UPLOADS_ROOT, '../assets/sarthak-bhatnagar-resume.pdf');
+  if (fs.existsSync(canonicalResumeAsset)) {
+    await fs.promises.mkdir(path.dirname(defaultResumePath), { recursive: true });
+    await fs.promises.copyFile(canonicalResumeAsset, defaultResumePath);
+  } else if (!fs.existsSync(defaultResumePath)) {
+    await generateDefaultResumePdf(defaultResumePath);
+  }
 
   await SiteSetting.findOneAndUpdate(
     { key: 'default' },

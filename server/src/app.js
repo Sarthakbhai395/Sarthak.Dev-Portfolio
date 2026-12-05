@@ -72,8 +72,11 @@ export function createApp() {
   // Serve locally stored uploaded media and PDFs safely
   app.use(
     '/uploads',
-    (_req, res, next) => {
+    (req, res, next) => {
       res.setHeader('X-Content-Type-Options', 'nosniff');
+      if (req.path.toLowerCase().endsWith('.pdf')) {
+        res.setHeader('Cache-Control', 'no-cache');
+      }
       next();
     },
     express.static(UPLOADS_ROOT)

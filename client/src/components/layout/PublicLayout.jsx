@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
+import { useLayoutEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { ScrollProgress } from './ScrollProgress';
@@ -8,12 +8,14 @@ import { CustomCursor } from './CustomCursor';
 import { CommandPalette } from './CommandPalette';
 import { DeveloperTerminal } from './DeveloperTerminal';
 import { usePortfolioBootstrap } from '@/hooks/usePortfolioBootstrap';
+import { useMotionPreference } from '@/hooks/useMotionPreference';
 
 export function PublicLayout() {
   const location = useLocation();
+  const { reducedMotion } = useMotionPreference();
   usePortfolioBootstrap();
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [location.pathname]);
 
@@ -33,21 +35,18 @@ export function PublicLayout() {
       <Navbar />
 
       <main id="main-content" className="flex-1">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={location.pathname}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <Outlet />
-          </motion.div>
-        </AnimatePresence>
+        <motion.div
+          key={location.pathname}
+          initial={reducedMotion ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
+          className="will-change-transform"
+        >
+          <Outlet />
+        </motion.div>
       </main>
 
       <Footer />
     </div>
   );
 }
-

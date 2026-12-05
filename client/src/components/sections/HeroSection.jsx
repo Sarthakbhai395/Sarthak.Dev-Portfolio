@@ -178,6 +178,7 @@ export function HeroSection({ settings }) {
                 whileTap={reducedMotion ? undefined : { scale: 0.98 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 24 }}
                 href={portfolioApi.getResumeDownloadUrl()}
+                download={settings?.resume?.filename || 'Sarthak-Bhatnagar-Resume.pdf'}
                 onClick={handleResumeDownload}
                 className="inline-flex h-12 min-h-[44px] items-center gap-2 rounded-[2px] border border-charcoal-700 bg-charcoal-900/60 px-4 text-sm text-bone-300 transition-colors hover:border-lime-accent hover:text-lime-accent sm:px-5"
               >
