@@ -22,13 +22,20 @@ function requireSecret(name, devFallback) {
   return devFallback;
 }
 
+const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : '';
+
 export const env = {
   nodeEnv,
   isProduction,
   isTest,
+  isVercel: process.env.VERCEL === '1' || process.env.VERCEL === 'true',
   port: Number(process.env.PORT) || 5000,
-  clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
-  serverUrl: process.env.SERVER_URL || 'http://localhost:5000',
+  clientUrl: process.env.CLIENT_URL || vercelUrl || 'http://localhost:5173',
+  serverUrl: process.env.SERVER_URL || vercelUrl || 'http://localhost:5000',
   mongodbUri:
     process.env.MONGODB_URI ||
     (isTest
@@ -41,7 +48,9 @@ export const env = {
   ),
   jwtAccessExpiresIn: process.env.JWT_ACCESS_EXPIRES_IN || '15m',
   jwtRefreshExpiresIn: process.env.JWT_REFRESH_EXPIRES_IN || '7d',
-  cookieSameSite: process.env.COOKIE_SAME_SITE || (isProduction ? 'none' : 'lax'),
+  cookieSameSite:
+    process.env.COOKIE_SAME_SITE ||
+    (process.env.VERCEL ? 'lax' : isProduction ? 'none' : 'lax'),
   cookieSecure:
     process.env.COOKIE_SECURE !== undefined
       ? process.env.COOKIE_SECURE === 'true'

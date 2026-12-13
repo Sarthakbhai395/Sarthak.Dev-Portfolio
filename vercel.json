@@ -1,0 +1,47 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "client": {
+      "root": "client",
+      "framework": "vite"
+    },
+    "sarthak-portfolio-api": {
+      "root": "server",
+      "framework": "express",
+      "entrypoint": "src/server.js",
+      "buildCommand": "npm install"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "sarthak-portfolio-api"
+      }
+    },
+    {
+      "source": "/uploads/(.*)",
+      "destination": {
+        "service": "sarthak-portfolio-api"
+      }
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": {
+        "service": "sarthak-portfolio-api"
+      }
+    },
+    {
+      "source": "/robots.txt",
+      "destination": {
+        "service": "sarthak-portfolio-api"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "client"
+      }
+    }
+  ]
+}

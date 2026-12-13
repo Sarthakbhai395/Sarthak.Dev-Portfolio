@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import express from 'express';
 import compression from 'compression';
 import cookieParser from 'cookie-parser';
@@ -5,6 +7,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
 import { env } from './config/env.js';
+import { connectDatabase } from './config/db.js';
 import { sanitizeInputs } from './middleware/security.js';
 import { createGlobalLimiter } from './middleware/rateLimiter.js';
 import { globalErrorHandler, notFoundHandler } from './middleware/errorHandler.js';
@@ -20,11 +23,17 @@ export function createApp() {
   app.set('trust proxy', 1);
   app.disable('x-powered-by');
 
-  const allowedOrigins = new Set([
-    env.clientUrl,
-    'http://localhost:5173',
-    'http://127.0.0.1:5173',
-  ]);
+  const allowedOrigins = new Set(
+    [
+      env.clientUrl,
+      process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '',
+      process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : '',
+      'http://localhost:5173',
+      'http://127.0.0.1:5173',
+    ].filter(Boolean)
+  );
 
   app.use(
     helmet({
@@ -69,7 +78,21 @@ export function createApp() {
 
   app.use('/api/v1', createGlobalLimiter());
 
+  // Ensure MongoDB connection before API/SEO handlers (essential for Vercel serverless)
+  app.use(async (req, _res, next) => {
+    if (env.isTest || req.path.startsWith('/uploads')) {
+      return next();
+    }
+    try {
+      await connectDatabase(env.mongodbUri);
+      return next();
+    } catch (error) {
+      return next(error);
+    }
+  });
+
   // Serve locally stored uploaded media and PDFs safely
+  const canonicalResumeAsset = path.resolve(UPLOADS_ROOT, '../assets/sarthak-bhatnagar-resume.pdf');
   app.use(
     '/uploads',
     (req, res, next) => {
@@ -81,6 +104,14 @@ export function createApp() {
     },
     express.static(UPLOADS_ROOT)
   );
+  app.get('/uploads/resumes/sarthak-bhatnagar-resume.pdf', (_req, res, next) => {
+    if (fs.existsSync(canonicalResumeAsset)) {
+      res.setHeader('Cache-Control', 'no-cache');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      return res.sendFile(canonicalResumeAsset);
+    }
+    return next();
+  });
 
   // SEO discovery endpoints
   app.get('/sitemap.xml', getSitemapXml);
