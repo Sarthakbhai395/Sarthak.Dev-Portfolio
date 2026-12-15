@@ -139,24 +139,24 @@ export function AdminLayout() {
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-14 items-center justify-between border-b border-charcoal-700 bg-charcoal-950/90 px-5 lg:px-8">
-          <div className="flex items-center gap-3">
+        <header className="flex h-14 items-center justify-between gap-2 border-b border-charcoal-700 bg-charcoal-950/90 px-4 sm:px-5 lg:px-8">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
               aria-label="Open admin sidebar"
-              className="rounded-[2px] border border-charcoal-700 p-1.5 text-bone-200 lg:hidden"
+              className="shrink-0 rounded-[2px] border border-charcoal-700 p-1.5 text-bone-200 lg:hidden"
             >
               <Menu className="h-4 w-4" />
             </button>
-            <span className="font-mono text-xs uppercase tracking-widest text-bone-400">
+            <span className="truncate font-mono text-xs uppercase tracking-widest text-bone-400">
               Admin Control Center
             </span>
           </div>
-          <span className="font-mono text-[11px] text-lime-accent">Protected Session</span>
+          <span className="hidden shrink-0 font-mono text-[11px] text-lime-accent sm:inline">Protected Session</span>
         </header>
 
-        <main className="flex-1 p-5 sm:p-8">
+        <main className="min-w-0 flex-1 p-4 sm:p-8">
           <Outlet />
         </main>
       </div>

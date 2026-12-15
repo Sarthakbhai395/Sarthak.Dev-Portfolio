@@ -51,11 +51,11 @@ export function ProcessSection({ settings }) {
           description="Structured execution from technical specification through security verification and deployment."
         />
 
-        <StaggerGrid className="grid gap-px border border-charcoal-700 bg-charcoal-700 sm:grid-cols-2 lg:grid-cols-5">
+        <StaggerGrid className="grid grid-cols-1 gap-px border border-charcoal-700 bg-charcoal-700 sm:grid-cols-2 xl:grid-cols-5">
           {steps.map((step, idx) => (
             <StaggerItem
               key={step.stepNumber || idx}
-              className={`flex ${idx === steps.length - 1 && steps.length % 2 === 1 ? 'sm:col-span-2 lg:col-span-1' : ''}`}
+              className={`flex min-w-0 ${idx === steps.length - 1 && steps.length % 2 === 1 ? 'sm:col-span-2 xl:col-span-1' : ''}`}
             >
               <motion.div
                 whileHover={reducedMotion ? undefined : { backgroundColor: '#121519', y: -2 }}

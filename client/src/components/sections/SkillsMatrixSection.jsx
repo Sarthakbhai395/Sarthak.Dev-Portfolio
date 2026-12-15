@@ -166,9 +166,9 @@ export function SkillsMatrixSection({ skills = [] }) {
           </div>
         ) : (
           <LayoutGroup id="skills-vertical-showcase">
-            <div className="grid items-start gap-6 md:grid-cols-12 lg:gap-8">
+            <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-12 lg:gap-8">
               {/* Left side: vertically aligned interactive stack cards */}
-              <StaggerGrid className="flex flex-col gap-2.5 md:col-span-5 lg:col-span-5">
+              <StaggerGrid className="flex min-w-0 w-full flex-col gap-2.5 md:col-span-5 lg:col-span-5">
                 {grouped.map((group, idx) => {
                   const meta = getCategoryMeta(group.category);
                   const Icon = meta.icon;
@@ -176,7 +176,7 @@ export function SkillsMatrixSection({ skills = [] }) {
                   const orderNum = String(idx + 1).padStart(2, '0');
 
                   return (
-                    <StaggerItem key={group.category}>
+                    <StaggerItem key={group.category} className="min-w-0 w-full">
                       <div
                         onPointerEnter={(e) => {
                           if (e.pointerType !== 'touch') setHoveredCategory(group.category);
@@ -215,9 +215,9 @@ export function SkillsMatrixSection({ skills = [] }) {
                         <motion.div
                           animate={reducedMotion ? undefined : { x: isActive ? 5 : 0 }}
                           transition={{ duration: 0.3, ease: silkEase }}
-                          className="relative z-10 flex items-center justify-between gap-3 pl-1 will-change-transform"
+                          className="relative z-10 flex min-w-0 items-center justify-between gap-3 pl-1 will-change-transform"
                         >
-                          <div className="flex min-w-0 items-center gap-3">
+                          <div className="flex min-w-0 flex-1 items-center gap-3">
                             <span
                               className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] border transition-all duration-300 ease-out ${
                                 isActive
@@ -319,7 +319,7 @@ export function SkillsMatrixSection({ skills = [] }) {
               </StaggerGrid>
 
               {/* Right side: fluid dynamic explanation panel on hover (tablet & desktop) */}
-              <div className="hidden md:sticky md:top-24 md:col-span-7 md:block lg:col-span-7">
+              <div className="hidden min-w-0 md:sticky md:top-24 md:col-span-7 md:block lg:col-span-7">
                 {activeGroup && activeMeta && (
                   <SpotlightCard hoverY={0}>
                     <div className="editorial-surface relative overflow-hidden border-charcoal-600/90 p-6 sm:p-8">

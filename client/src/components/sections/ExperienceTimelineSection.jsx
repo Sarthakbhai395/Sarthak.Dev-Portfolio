@@ -84,8 +84,8 @@ export function ExperienceTimelineSection({ experience = [], showLink = true }) 
                     </div>
 
                     <SpotlightCard>
-                      <article className="editorial-surface grid gap-6 p-5 transition-colors duration-300 hover:border-lime-accent/50 sm:gap-8 sm:p-6 md:grid-cols-12 lg:p-8">
-                        <div className="flex flex-col justify-between gap-5 md:col-span-5 md:border-r md:border-charcoal-700 md:pr-6 lg:col-span-4">
+                      <article className="editorial-surface grid grid-cols-1 gap-6 p-4 transition-colors duration-300 hover:border-lime-accent/50 sm:gap-8 sm:p-6 md:grid-cols-12 lg:p-8">
+                        <div className="flex min-w-0 flex-col justify-between gap-5 md:col-span-5 md:border-r md:border-charcoal-700 md:pr-6 lg:col-span-4">
                           <div className="space-y-4">
                             <div className="inline-flex flex-wrap items-center gap-2 rounded-[2px] border border-charcoal-700 bg-charcoal-950/90 px-2.5 py-1 font-mono text-[11px] text-lime-accent">
                               <Calendar className="h-3 w-3 shrink-0" />
@@ -140,7 +140,7 @@ export function ExperienceTimelineSection({ experience = [], showLink = true }) 
                           </div>
                         </div>
 
-                        <div className="space-y-5 md:col-span-7 lg:col-span-8">
+                        <div className="min-w-0 space-y-5 md:col-span-7 lg:col-span-8">
                           {item.summary && (
                             <p className="text-sm leading-relaxed text-bone-300 sm:text-[15px]">
                               {item.summary}

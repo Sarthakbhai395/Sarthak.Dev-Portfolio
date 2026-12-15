@@ -41,8 +41,8 @@ export function AboutSummarySection({ settings, compact = true }) {
         />
 
         <MotionReveal>
-          <div className="grid items-stretch gap-6 sm:gap-8 md:grid-cols-12">
-            <div className="md:col-span-5 lg:col-span-4">
+          <div className="grid grid-cols-1 items-stretch gap-6 sm:gap-8 md:grid-cols-12">
+            <div className="min-w-0 md:col-span-5 lg:col-span-4">
               <SpotlightCard className="h-full" hoverY={-3}>
                 <div className="editorial-surface flex h-full flex-col justify-between p-5 sm:p-6">
                   <div className="overflow-hidden border border-charcoal-700 bg-charcoal-950">
@@ -72,7 +72,7 @@ export function AboutSummarySection({ settings, compact = true }) {
               </SpotlightCard>
             </div>
 
-            <div className="md:col-span-7 lg:col-span-8">
+            <div className="min-w-0 md:col-span-7 lg:col-span-8">
               <SpotlightCard className="h-full" hoverY={-3}>
                 <div className="editorial-surface flex h-full flex-col justify-between gap-6 p-5 sm:gap-8 sm:p-6 lg:p-8">
                   <div className="space-y-4 text-sm leading-relaxed text-bone-200 sm:text-base">

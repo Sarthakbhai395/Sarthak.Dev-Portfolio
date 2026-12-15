@@ -121,7 +121,7 @@ export function ServicesSection({ services = [] }) {
         ) : (
           <div
             ref={gridRef}
-            className="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-4"
+            className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-4"
           >
             {services.map((service, idx) => {
               const Icon = getServiceIcon(service);
@@ -130,9 +130,9 @@ export function ServicesSection({ services = [] }) {
                 <div
                   key={service._id || service.slug || idx}
                   data-service-card
-                  className="flex"
+                  className="flex min-w-0"
                 >
-                  <SpotlightCard className="flex w-full" hoverY={-5}>
+                  <SpotlightCard className="flex w-full min-w-0" hoverY={-5}>
                     <article className="editorial-surface group relative flex w-full flex-col justify-between overflow-hidden p-6 transition-colors duration-300 ease-out hover:border-lime-accent/55">
                       {/* Classic top hairline accent */}
                       <span

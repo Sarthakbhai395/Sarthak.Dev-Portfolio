@@ -37,10 +37,10 @@ export function TestimonialsSection({ testimonials = [] }) {
             </SpotlightCard>
           </MotionReveal>
         ) : (
-          <StaggerGrid className="grid items-stretch gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <StaggerGrid className="grid grid-cols-1 items-stretch gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
             {testimonials.map((item) => (
-              <StaggerItem key={item._id} className="flex">
-                <SpotlightCard className="flex w-full" hoverY={-4}>
+              <StaggerItem key={item._id} className="flex min-w-0">
+                <SpotlightCard className="flex w-full min-w-0" hoverY={-4}>
                   <blockquote className="editorial-surface group flex w-full flex-col justify-between gap-6 p-6 transition-colors duration-300 hover:border-lime-accent/50 sm:p-7">
                     <div className="space-y-4">
                       <Quote className="h-5 w-5 text-lime-accent transition-transform duration-300 group-hover:scale-110" />

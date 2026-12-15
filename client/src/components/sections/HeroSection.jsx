@@ -88,12 +88,12 @@ export function HeroSection({ settings }) {
         </motion.div>
       </div>
 
-      <div className="container-editorial grid items-center gap-10 md:grid-cols-12 md:gap-8 lg:gap-12">
+      <div className="container-editorial grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-8 lg:gap-12">
         <motion.div
           variants={heroContainer}
           initial="hidden"
           animate="visible"
-          className="space-y-6 sm:space-y-7 md:col-span-7"
+          className="min-w-0 space-y-6 sm:space-y-7 md:col-span-7"
         >
           <motion.div variants={heroItem} className="flex flex-wrap items-center gap-2 sm:gap-2.5">
             {CORE_TECH_BADGES.map((tech, idx) => (
@@ -243,7 +243,7 @@ export function HeroSection({ settings }) {
           initial={{ opacity: 0, y: 26, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.72, delay: 0.16, ease: EDITORIAL_EASE }}
-          className="flex justify-center md:col-span-5 md:justify-end"
+          className="flex min-w-0 justify-center md:col-span-5 md:justify-end"
         >
           <FloatingPortraitFrame className="w-full max-w-[280px] sm:max-w-[320px] md:max-w-full lg:max-w-[350px]">
             <img

@@ -15,13 +15,13 @@ import { isSafeHttpUrl, resolveAssetUrl } from '@/utils/formatters';
 function CaseStudyBlock({ index, title, content, items }) {
   if (!content && (!items || items.length === 0)) return null;
   return (
-    <section className="grid gap-4 py-8 hairline-t md:grid-cols-12">
-      <div className="md:col-span-4">
+    <section className="grid grid-cols-1 gap-4 py-8 hairline-t md:grid-cols-12">
+      <div className="min-w-0 md:col-span-4">
         <span className="font-mono text-xs text-lime-accent">{index} /</span>
         <h2 className="mt-1 font-display text-xl font-semibold text-bone-100">{title}</h2>
       </div>
-      <div className="space-y-3 md:col-span-8">
-        {content && <p className="text-base leading-relaxed text-bone-300 whitespace-pre-line">{content}</p>}
+      <div className="min-w-0 space-y-3 md:col-span-8">
+        {content && <p className="whitespace-pre-line break-words text-base leading-relaxed text-bone-300">{content}</p>}
         {items?.length > 0 && (
           <ul className="space-y-2 text-sm text-bone-300">
             {items.map((item, idx) => (
@@ -130,8 +130,8 @@ export default function ProjectCaseStudyPage() {
           </div>
         </div>
 
-        <header className="grid gap-8 lg:grid-cols-12">
-          <div className="space-y-5 lg:col-span-8">
+        <header className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-12">
+          <div className="min-w-0 space-y-5 md:col-span-7 lg:col-span-8">
             <h1 className="font-display text-editorial-h1 font-semibold text-bone-50">
               {project.title}
             </h1>
@@ -153,9 +153,9 @@ export default function ProjectCaseStudyPage() {
             </div>
           </div>
 
-          <aside className="editorial-surface space-y-4 p-6 lg:col-span-4">
+          <aside className="editorial-surface min-w-0 space-y-4 p-5 sm:p-6 md:col-span-5 lg:col-span-4">
             {(project.role || project.developmentPeriod) && (
-              <div className="grid grid-cols-2 gap-3 border-b border-charcoal-700 pb-4">
+              <div className="grid grid-cols-1 gap-3 border-b border-charcoal-700 pb-4 sm:grid-cols-2">
                 {project.role && (
                   <div>
                     <p className="mono-label">Role</p>

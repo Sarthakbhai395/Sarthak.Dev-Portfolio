@@ -14,8 +14,8 @@ export function ProjectCard({ project, index = 0 }) {
   const hasRepoUrl = isSafeHttpUrl(project?.repoUrl);
 
   return (
-    <StaggerItem className="flex h-full">
-      <SpotlightCard className="flex w-full" hoverY={-5}>
+    <StaggerItem className="flex h-full min-w-0">
+      <SpotlightCard className="flex w-full min-w-0" hoverY={-5}>
         <article className="group flex w-full flex-col justify-between border border-charcoal-700 bg-charcoal-900/75 transition-all duration-300 hover:border-lime-accent/60 hover:shadow-[0_14px_36px_rgba(0,0,0,0.45)]">
           <div>
             <Link
@@ -142,7 +142,7 @@ export function FeaturedProjectsSection({ projects = [] }) {
             .
           </div>
         ) : (
-          <StaggerGrid className="grid items-stretch gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+          <StaggerGrid className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {displayProjects.map((project, idx) => (
               <ProjectCard key={project._id || project.slug} project={project} index={idx} />
             ))}

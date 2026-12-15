@@ -127,8 +127,8 @@ export function ContactSection({ settings }) {
           description="Send a project brief, full-stack role inquiry, or collaboration request directly."
         />
 
-        <div className="grid gap-6 sm:gap-8 md:grid-cols-12 lg:gap-10">
-          <MotionReveal className="space-y-6 md:col-span-5">
+        <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-12 lg:gap-10">
+          <MotionReveal className="min-w-0 space-y-6 md:col-span-5">
             <SpotlightCard hoverY={-3}>
               <div className="editorial-surface space-y-5 p-5 sm:p-7">
                 <div className="space-y-2">
@@ -179,7 +179,7 @@ export function ContactSection({ settings }) {
             </SpotlightCard>
           </MotionReveal>
 
-          <MotionReveal delay={0.08} className="md:col-span-7">
+          <MotionReveal delay={0.08} className="min-w-0 md:col-span-7">
             <form
               onSubmit={handleSubmit}
               noValidate
