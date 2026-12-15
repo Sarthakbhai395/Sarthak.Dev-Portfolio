@@ -19,9 +19,8 @@ export const portfolioApi = {
   // Auth routes
   initCsrf: () => ensureCsrfToken(),
   login: (credentials) => apiClient.post('/auth/login', credentials).then(unwrap),
-  googleLogin: (credential) => apiClient.post('/auth/google', { credential }).then(unwrap),
   logout: () => apiClient.post('/auth/logout').then(unwrap),
-  getMe: () => apiClient.get('/auth/me').then(unwrap),
+  getMe: () => apiClient.get('/auth/session').then(unwrap),
 
   // Admin dashboard
   getDashboard: () => apiClient.get('/admin/dashboard').then(unwrap),

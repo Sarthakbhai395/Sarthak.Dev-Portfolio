@@ -2,13 +2,26 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { portfolioApi } from '@/services/portfolioApi';
 import { extractErrorMessage } from '@/services/apiClient';
 
-export const fetchCurrentUser = createAsyncThunk('auth/fetchCurrentUser', async (_, { rejectWithValue }) => {
-  try {
-    return await portfolioApi.getMe();
-  } catch (error) {
-    return rejectWithValue(extractErrorMessage(error, 'Not authenticated'));
+export const fetchCurrentUser = createAsyncThunk(
+  'auth/fetchCurrentUser',
+  async (_, { rejectWithValue }) => {
+    try {
+      const data = await portfolioApi.getMe();
+      if (!data || data.authenticated === false || !data.user) {
+        return { authenticated: false, user: null };
+      }
+      return data;
+    } catch (error) {
+      return rejectWithValue(extractErrorMessage(error, 'Not authenticated'));
+    }
+  },
+  {
+    condition: (_, { getState }) => {
+      const auth = getState()?.auth;
+      return Boolean(auth) && !auth.checked && auth.status !== 'loading';
+    },
   }
-});
+);
 
 export const loginAdmin = createAsyncThunk('auth/loginAdmin', async (credentials, { rejectWithValue }) => {
   try {
@@ -18,18 +31,6 @@ export const loginAdmin = createAsyncThunk('auth/loginAdmin', async (credentials
     return rejectWithValue(extractErrorMessage(error, 'Invalid credentials'));
   }
 });
-
-export const loginAdminWithGoogle = createAsyncThunk(
-  'auth/loginAdminWithGoogle',
-  async (credential, { rejectWithValue }) => {
-    try {
-      await portfolioApi.initCsrf();
-      return await portfolioApi.googleLogin(credential);
-    } catch (error) {
-      return rejectWithValue(extractErrorMessage(error, 'Google sign-in failed'));
-    }
-  }
-);
 
 export const logoutAdmin = createAsyncThunk('auth/logoutAdmin', async () => {
   try {
@@ -59,8 +60,14 @@ const authSlice = createSlice({
         state.status = 'loading';
       })
       .addCase(fetchCurrentUser.fulfilled, (state, action) => {
-        state.status = 'authenticated';
-        state.user = action.payload?.user || action.payload;
+        const resolvedUser = action.payload?.user ?? (action.payload?.email ? action.payload : null);
+        if (resolvedUser) {
+          state.status = 'authenticated';
+          state.user = resolvedUser;
+        } else {
+          state.status = 'unauthenticated';
+          state.user = null;
+        }
         state.checked = true;
         state.error = null;
       })
@@ -84,21 +91,6 @@ const authSlice = createSlice({
         state.user = null;
         state.error = action.payload;
       })
-      .addCase(loginAdminWithGoogle.pending, (state) => {
-        state.status = 'loading';
-        state.error = null;
-      })
-      .addCase(loginAdminWithGoogle.fulfilled, (state, action) => {
-        state.status = 'authenticated';
-        state.user = action.payload?.user || action.payload;
-        state.checked = true;
-        state.error = null;
-      })
-      .addCase(loginAdminWithGoogle.rejected, (state, action) => {
-        state.status = 'unauthenticated';
-        state.user = null;
-        state.error = action.payload;
-      })
       .addCase(logoutAdmin.fulfilled, (state) => {
         state.status = 'unauthenticated';
         state.user = null;
@@ -110,4 +102,3 @@ const authSlice = createSlice({
 
 export const { clearAuthError } = authSlice.actions;
 export default authSlice.reducer;
-

@@ -5,21 +5,20 @@ import { User } from '../models/User.js';
 import { AdminSession } from '../models/AdminSession.js';
 import { ApiError, asyncHandler } from './errorHandler.js';
 
-export const authenticate = asyncHandler(async (req, _res, next) => {
-  const token = req.cookies?.accessToken;
+export async function resolveAuthenticatedSession(token) {
   if (!token) {
-    throw new ApiError(401, 'Authentication required.');
+    return { error: 'Authentication required.' };
   }
 
   let decoded;
   try {
     decoded = jwt.verify(token, env.jwtSecret, { algorithms: ['HS256'] });
   } catch {
-    throw new ApiError(401, 'Invalid or expired authentication token.');
+    return { error: 'Invalid or expired authentication token.' };
   }
 
   if (!decoded?.sub || !mongoose.Types.ObjectId.isValid(decoded.sub) || !decoded?.sid) {
-    throw new ApiError(401, 'Invalid token payload.');
+    return { error: 'Invalid token payload.' };
   }
 
   const [user, activeSession] = await Promise.all([
@@ -33,15 +32,24 @@ export const authenticate = asyncHandler(async (req, _res, next) => {
   ]);
 
   if (!user || !user.isActive) {
-    throw new ApiError(401, 'Account unavailable or inactive.');
+    return { error: 'Account unavailable or inactive.' };
   }
 
   if (!activeSession) {
-    throw new ApiError(401, 'Session has been revoked or expired.');
+    return { error: 'Session has been revoked or expired.' };
   }
 
-  req.user = user;
-  req.sessionId = activeSession.sessionId;
+  return { user, sessionId: activeSession.sessionId };
+}
+
+export const authenticate = asyncHandler(async (req, _res, next) => {
+  const result = await resolveAuthenticatedSession(req.cookies?.accessToken);
+  if (result.error) {
+    throw new ApiError(401, result.error);
+  }
+
+  req.user = result.user;
+  req.sessionId = result.sessionId;
   next();
 });
 

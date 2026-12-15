@@ -1,5 +1,6 @@
 import { env } from '../config/env.js';
 import { asyncHandler } from '../middleware/errorHandler.js';
+import { resolveAuthenticatedSession } from '../middleware/auth.js';
 import { issueCsrfToken } from '../middleware/security.js';
 import {
   getAuthCookieOptions,
@@ -94,6 +95,50 @@ export const logout = asyncHandler(async (req, res) => {
   return sendSuccess(res, {
     message: 'Logged out successfully.',
     data: null,
+  });
+});
+
+export const getSession = asyncHandler(async (req, res) => {
+  const accessResult = await resolveAuthenticatedSession(req.cookies?.accessToken);
+  if (accessResult.user) {
+    return sendSuccess(res, {
+      message: 'Session active.',
+      data: {
+        authenticated: true,
+        user: {
+          id: accessResult.user._id.toString(),
+          name: accessResult.user.name,
+          email: accessResult.user.email,
+          role: accessResult.user.role,
+          lastLoginAt: accessResult.user.lastLoginAt,
+        },
+        sessionId: accessResult.sessionId,
+      },
+    });
+  }
+
+  const refreshToken = req.cookies?.refreshToken;
+  if (refreshToken) {
+    try {
+      const rotated = await rotateRefreshSession(refreshToken);
+      res.cookie('accessToken', rotated.accessToken, getAuthCookieOptions(ACCESS_MAX_AGE));
+      res.cookie('refreshToken', rotated.refreshToken, getAuthCookieOptions(REFRESH_MAX_AGE));
+      issueCsrfToken(req, res);
+      return sendSuccess(res, {
+        message: 'Session active.',
+        data: {
+          authenticated: true,
+          user: rotated.user,
+        },
+      });
+    } catch {
+      // Fall through to unauthenticated 200 status so login screen avoids console 401s
+    }
+  }
+
+  return sendSuccess(res, {
+    message: 'No active session.',
+    data: { authenticated: false, user: null },
   });
 });
 
