@@ -1,6 +1,15 @@
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api/v1';
+function resolveApiBaseUrl() {
+  const raw = (import.meta.env.VITE_API_BASE_URL || '/api/v1').trim().replace(/\/+$/, '');
+  if (!raw) return '/api/v1';
+  if (/^https?:\/\/[^/]+$/i.test(raw)) {
+    return `${raw}/api/v1`;
+  }
+  return raw;
+}
+
+const API_BASE_URL = resolveApiBaseUrl();
 
 let csrfTokenMemory = '';
 let isRefreshing = false;

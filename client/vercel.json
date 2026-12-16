@@ -1,6 +1,22 @@
 {
   "rewrites": [
     {
+      "source": "/api/(.*)",
+      "destination": "https://sarthak-dev-portfolio.onrender.com/api/$1"
+    },
+    {
+      "source": "/uploads/(.*)",
+      "destination": "https://sarthak-dev-portfolio.onrender.com/uploads/$1"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "https://sarthak-dev-portfolio.onrender.com/sitemap.xml"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "https://sarthak-dev-portfolio.onrender.com/robots.txt"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
