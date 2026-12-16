@@ -1,8 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import gsap from 'gsap';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { PUBLIC_NAV_LINKS } from '@/constants/portfolio';
 import { setMobileMenuOpen } from '@/store/slices/uiSlice';
 import { DevLogo } from '@/components/ui/DevLogo';
@@ -13,6 +14,7 @@ export function Navbar() {
   const location = useLocation();
   const mobileOpen = useSelector((state) => state.ui.mobileMenuOpen);
   const settings = useSelector((state) => state.portfolio.settings);
+  const drawerRef = useRef(null);
 
   useEffect(() => {
     dispatch(setMobileMenuOpen(false));
@@ -20,11 +22,52 @@ export function Navbar() {
 
   useEffect(() => {
     if (!mobileOpen) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const handleEsc = (e) => {
       if (e.key === 'Escape') dispatch(setMobileMenuOpen(false));
     };
     window.addEventListener('keydown', handleEsc);
-    return () => window.removeEventListener('keydown', handleEsc);
+
+    let ctx;
+    if (
+      drawerRef.current &&
+      typeof window !== 'undefined' &&
+      !navigator.userAgent.includes('jsdom')
+    ) {
+      ctx = gsap.context(() => {
+        gsap.fromTo(
+          '[data-drawer-rail]',
+          { scaleY: 0 },
+          { scaleY: 1, duration: 0.55, ease: 'expo.out', transformOrigin: 'top center' }
+        );
+        gsap.fromTo(
+          '[data-drawer-item]',
+          { x: -24, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.42,
+            stagger: 0.055,
+            delay: 0.08,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          }
+        );
+        gsap.fromTo(
+          '[data-drawer-footer]',
+          { y: 14, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.45, delay: 0.25, ease: 'power3.out', clearProps: 'transform,opacity' }
+        );
+      }, drawerRef);
+    }
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleEsc);
+      if (ctx) ctx.revert();
+    };
   }, [dispatch, mobileOpen]);
 
   return (
@@ -103,38 +146,121 @@ export function Navbar() {
 
       <AnimatePresence>
         {mobileOpen && (
-          <motion.nav
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            aria-label="Mobile navigation"
-            className="overflow-hidden border-t border-charcoal-700 bg-charcoal-950/95 px-4 backdrop-blur-md sm:px-6 md:hidden"
-          >
-            <ul className="space-y-1 py-4">
-              {PUBLIC_NAV_LINKS.map((link, idx) => (
-                <motion.li
-                  key={link.to}
-                  initial={{ opacity: 0, x: -12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.25, delay: 0.04 * idx }}
-                >
-                  <NavLink
-                    to={link.to}
-                    className={({ isActive }) =>
-                      cn(
-                        'flex min-h-[44px] items-center justify-between border-b border-charcoal-850 px-1 py-2.5 text-base font-medium transition-colors',
-                        isActive ? 'text-lime-accent font-semibold' : 'text-bone-100 hover:text-lime-accent'
-                      )
-                    }
+          <>
+            <motion.div
+              key="mobile-drawer-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.26, ease: 'easeOut' }}
+              onClick={() => dispatch(setMobileMenuOpen(false))}
+              aria-hidden="true"
+              className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm md:hidden"
+            />
+
+            <motion.aside
+              key="mobile-drawer-panel"
+              ref={drawerRef}
+              initial={{ x: '-100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '-100%' }}
+              transition={{ type: 'spring', stiffness: 320, damping: 32, mass: 0.85 }}
+              aria-label="Mobile navigation"
+              className="fixed inset-y-0 left-0 z-50 flex w-[82%] max-w-[320px] flex-col justify-between overflow-y-auto border-r border-lime-accent/25 bg-[#090c08]/95 p-5 shadow-[16px_0_48px_rgba(0,0,0,0.85)] backdrop-blur-xl md:hidden"
+            >
+              {/* Animated left lime rail */}
+              <span
+                data-drawer-rail
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 w-[3px] bg-gradient-to-b from-lime-accent via-lime-accent/50 to-transparent"
+              />
+
+              <div className="space-y-6">
+                <div className="flex items-center justify-between gap-3 border-b border-charcoal-800 pb-4">
+                  <Link
+                    to="/"
+                    onClick={() => dispatch(setMobileMenuOpen(false))}
+                    className="min-w-0 focus-visible:outline-none"
                   >
-                    <span>{link.label}</span>
-                    <span className="font-mono text-xs text-lime-accent/80">{link.index}</span>
-                  </NavLink>
-                </motion.li>
-              ))}
-            </ul>
-          </motion.nav>
+                    <DevLogo
+                      subtitle={settings?.fullName || 'Sarthak Bhatnagar'}
+                      highlight
+                    />
+                  </Link>
+
+                  <motion.button
+                    type="button"
+                    whileTap={{ scale: 0.9 }}
+                    whileHover={{ rotate: 90 }}
+                    transition={{ type: 'spring', stiffness: 400, damping: 22 }}
+                    onClick={() => dispatch(setMobileMenuOpen(false))}
+                    aria-label="Close navigation menu"
+                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-charcoal-700 bg-charcoal-900 text-bone-200 transition-colors hover:border-lime-accent hover:text-lime-accent"
+                  >
+                    <X className="h-4 w-4" />
+                  </motion.button>
+                </div>
+
+                <nav aria-label="Sidebar links">
+                  <ul className="space-y-1.5">
+                    {PUBLIC_NAV_LINKS.map((link) => (
+                      <li key={link.to} data-drawer-item>
+                        <NavLink
+                          to={link.to}
+                          onClick={() => dispatch(setMobileMenuOpen(false))}
+                          className={({ isActive }) =>
+                            cn(
+                              'group flex min-h-[46px] items-center justify-between rounded-xl border px-3.5 py-2.5 text-sm font-medium transition-all duration-200',
+                              isActive
+                                ? 'border-lime-accent/45 bg-lime-accent/12 text-lime-accent font-semibold shadow-[0_0_20px_rgba(213,244,91,0.08)]'
+                                : 'border-transparent bg-transparent text-bone-100 hover:border-charcoal-700 hover:bg-charcoal-900/80 hover:text-lime-accent'
+                            )
+                          }
+                        >
+                          {({ isActive }) => (
+                            <>
+                              <span className="flex items-center gap-3">
+                                <span
+                                  className={cn(
+                                    'font-mono text-[11px]',
+                                    isActive ? 'text-lime-accent' : 'text-lime-accent/70'
+                                  )}
+                                >
+                                  {link.index}
+                                </span>
+                                <span>{link.label}</span>
+                              </span>
+                              <ArrowUpRight
+                                className={cn(
+                                  'h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5',
+                                  isActive ? 'text-lime-accent' : 'text-bone-500 group-hover:text-lime-accent'
+                                )}
+                              />
+                            </>
+                          )}
+                        </NavLink>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              </div>
+
+              <div
+                data-drawer-footer
+                className="mt-6 space-y-3 border-t border-charcoal-800 pt-4"
+              >
+                <div className="flex items-center gap-2 rounded-xl border border-lime-accent/25 bg-lime-accent/[0.06] px-3 py-2">
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-lime-accent" />
+                  <span className="truncate font-mono text-[11px] text-bone-200">
+                    Full Stack Developer · MERN &amp; MEAN
+                  </span>
+                </div>
+                <p className="font-mono text-[10px] uppercase tracking-wider text-bone-500">
+                  Tap outside or press ESC to close
+                </p>
+              </div>
+            </motion.aside>
+          </>
         )}
       </AnimatePresence>
     </motion.header>

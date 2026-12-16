@@ -1,5 +1,6 @@
 import { useSelector } from 'react-redux';
 import { HeroSection } from '@/components/sections/HeroSection';
+import { MobileHomeView } from '@/components/sections/MobileHomeView';
 import { AboutSummarySection } from '@/components/sections/AboutSummarySection';
 import { FeaturedProjectsSection } from '@/components/sections/FeaturedProjectsSection';
 import { ExperienceTimelineSection } from '@/components/sections/ExperienceTimelineSection';
@@ -46,8 +47,6 @@ export default function HomePage() {
         structuredData={personSchema}
       />
 
-      <HeroSection settings={settings} />
-
       {status === 'loading' && (
         <div className="container-editorial">
           <SectionSkeleton rows={3} />
@@ -64,14 +63,21 @@ export default function HomePage() {
         </div>
       )}
 
-      <AboutSummarySection settings={settings} compact />
-      <FeaturedProjectsSection projects={projects} />
-      <ExperienceTimelineSection experience={experience} />
-      <SkillsMatrixSection skills={skills} />
-      <ServicesSection services={services} />
-      <ProcessSection settings={settings} />
-      <TestimonialsSection testimonials={testimonials} />
-      <ContactSection settings={settings} />
+      <div className="md:hidden">
+        <MobileHomeView settings={settings} projects={projects} skills={skills} />
+      </div>
+
+      <div className="hidden md:block">
+        <HeroSection settings={settings} />
+        <AboutSummarySection settings={settings} compact />
+        <FeaturedProjectsSection projects={projects} />
+        <ExperienceTimelineSection experience={experience} />
+        <SkillsMatrixSection skills={skills} />
+        <ServicesSection services={services} />
+        <ProcessSection settings={settings} />
+        <TestimonialsSection testimonials={testimonials} />
+        <ContactSection settings={settings} />
+      </div>
     </div>
   );
 }

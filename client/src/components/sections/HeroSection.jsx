@@ -61,9 +61,9 @@ export function HeroSection({ settings }) {
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: EDITORIAL_EASE }}
-          className="mb-7 flex flex-col gap-2 border border-charcoal-700 bg-charcoal-900/85 px-3.5 py-2.5 backdrop-blur-sm sm:mb-10 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-4 sm:py-3"
+          className="mb-6 flex flex-col gap-1.5 border border-charcoal-700 bg-charcoal-900/85 px-3.5 py-2.5 backdrop-blur-sm sm:mb-10 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-4 sm:py-3"
         >
-          <div className="flex flex-wrap items-center gap-2 text-xs sm:gap-2.5">
+          <div className="flex flex-wrap items-center gap-2 text-[11px] sm:gap-2.5 sm:text-xs">
             <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
               {!reducedMotion && (
                 <motion.span
@@ -80,22 +80,25 @@ export function HeroSection({ settings }) {
             <span className="text-bone-500">/</span>
             <span className="text-bone-300">Full Stack Engineer · MERN &amp; MEAN</span>
           </div>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-bone-400 sm:gap-x-4">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[10px] text-bone-400 sm:gap-x-4 sm:text-[11px]">
             <span className="text-lime-accent">~2 Years Industry Experience</span>
-            <span className="hidden text-bone-500 sm:inline">|</span>
+            <span className="text-bone-600">|</span>
             <span>REST APIs · JWT Auth · MongoDB &amp; SQL</span>
           </div>
         </motion.div>
       </div>
 
-      <div className="container-editorial grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-8 lg:gap-12">
+      <div className="container-editorial grid grid-cols-1 items-center gap-7 sm:gap-10 md:grid-cols-12 md:gap-8 lg:gap-12">
         <motion.div
           variants={heroContainer}
           initial="hidden"
           animate="visible"
-          className="min-w-0 space-y-6 sm:space-y-7 md:col-span-7"
+          className="order-2 min-w-0 space-y-5 sm:space-y-7 md:order-1 md:col-span-7"
         >
-          <motion.div variants={heroItem} className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <motion.div
+            variants={heroItem}
+            className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5"
+          >
             {CORE_TECH_BADGES.map((tech, idx) => (
               <motion.span
                 key={tech}
@@ -108,7 +111,7 @@ export function HeroSection({ settings }) {
                     : { y: -3, scale: 1.04, transition: { type: 'spring', stiffness: 420, damping: 20 } }
                 }
                 whileTap={reducedMotion ? undefined : { scale: 0.97 }}
-                className="group/pill relative inline-flex items-center overflow-hidden rounded-[2px] border border-lime-accent bg-lime-accent px-2.5 py-1 text-[11px] font-semibold tracking-wide text-black shadow-sm select-none sm:px-3 sm:py-1.5 sm:text-xs"
+                className="group/pill relative inline-flex items-center justify-center overflow-hidden rounded-[2px] border border-lime-accent bg-lime-accent px-2.5 py-1.5 text-center text-[11px] font-semibold tracking-wide text-black shadow-sm select-none sm:justify-start sm:px-3 sm:text-xs"
               >
                 {!reducedMotion && (
                   <span
@@ -149,14 +152,15 @@ export function HeroSection({ settings }) {
             {settings?.introSummary || IDENTITY_DEFAULTS.summary}
           </motion.p>
 
-          <motion.div variants={heroItem} className="space-y-3.5 pt-1">
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <motion.div variants={heroItem} className="space-y-3 pt-1 sm:space-y-3.5">
+            <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
               <motion.div
                 whileHover={reducedMotion ? undefined : { y: -2, scale: 1.02 }}
                 whileTap={reducedMotion ? undefined : { scale: 0.98 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 24 }}
+                className="col-span-2 sm:col-span-1"
               >
-                <Button to="/projects" variant="primary" size="lg" className="min-h-[44px]">
+                <Button to="/projects" variant="primary" size="lg" className="min-h-[44px] w-full sm:w-auto">
                   Explore Selected Work
                   <ArrowDownRight className="h-4 w-4" />
                 </Button>
@@ -167,7 +171,7 @@ export function HeroSection({ settings }) {
                 whileTap={reducedMotion ? undefined : { scale: 0.98 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 24 }}
               >
-                <Button to="/resume" variant="secondary" size="lg" className="min-h-[44px]">
+                <Button to="/resume" variant="secondary" size="lg" className="min-h-[44px] w-full sm:w-auto">
                   <FileText className="h-4 w-4" />
                   Resume
                 </Button>
@@ -180,14 +184,14 @@ export function HeroSection({ settings }) {
                 href={portfolioApi.getResumeDownloadUrl()}
                 download={settings?.resume?.filename || 'Sarthak-Bhatnagar-Resume.pdf'}
                 onClick={handleResumeDownload}
-                className="inline-flex h-12 min-h-[44px] items-center gap-2 rounded-[2px] border border-charcoal-700 bg-charcoal-900/60 px-4 text-sm text-bone-300 transition-colors hover:border-lime-accent hover:text-lime-accent sm:px-5"
+                className="inline-flex h-12 min-h-[44px] w-full items-center justify-center gap-2 rounded-[2px] border border-charcoal-700 bg-charcoal-900/60 px-4 text-sm text-bone-300 transition-colors hover:border-lime-accent hover:text-lime-accent sm:w-auto sm:px-5"
               >
                 <Download className="h-4 w-4" />
                 PDF
               </motion.a>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
               <motion.a
                 whileHover={
                   reducedMotion
@@ -198,7 +202,7 @@ export function HeroSection({ settings }) {
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 min-h-[44px] items-center gap-2 rounded-[2px] border border-[#4B5563] bg-gradient-to-r from-[#0B0D0E] via-[#1F242D] to-[#374151] px-3.5 text-xs font-semibold tracking-wide text-[#F5F5F0] transition-colors hover:border-[#9CA3AF] sm:px-4"
+                className="inline-flex h-11 min-h-[44px] items-center justify-center gap-2 rounded-[2px] border border-[#4B5563] bg-gradient-to-r from-[#0B0D0E] via-[#1F242D] to-[#374151] px-3.5 text-xs font-semibold tracking-wide text-[#F5F5F0] transition-colors hover:border-[#9CA3AF] sm:justify-start sm:px-4"
               >
                 <Github className="h-4 w-4 shrink-0 text-[#D1D5DB]" />
                 <span>GitHub</span>
@@ -215,7 +219,7 @@ export function HeroSection({ settings }) {
                 href={linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 min-h-[44px] items-center gap-2 rounded-[2px] border border-[#0A66C2] bg-gradient-to-r from-[#FFFFFF] via-[#E0F2FE] to-[#BAE6FD] px-3.5 text-xs font-semibold tracking-wide text-[#0A66C2] transition-opacity hover:opacity-95 sm:px-4"
+                className="inline-flex h-11 min-h-[44px] items-center justify-center gap-2 rounded-[2px] border border-[#0A66C2] bg-gradient-to-r from-[#FFFFFF] via-[#E0F2FE] to-[#BAE6FD] px-3.5 text-xs font-semibold tracking-wide text-[#0A66C2] transition-opacity hover:opacity-95 sm:justify-start sm:px-4"
               >
                 <Linkedin className="h-4 w-4 shrink-0" />
                 <span>LinkedIn</span>
@@ -230,7 +234,7 @@ export function HeroSection({ settings }) {
                 }
                 whileTap={reducedMotion ? undefined : { scale: 0.97 }}
                 href={`mailto:${contactEmail}`}
-                className="inline-flex h-11 min-h-[44px] max-w-full items-center gap-2 rounded-[2px] border border-[#EA4335] bg-gradient-to-r from-[#FFFFFF] via-[#FEE2E2] to-[#FECACA] px-3.5 text-xs font-semibold tracking-wide text-[#B91C1C] transition-opacity hover:opacity-95 sm:px-4"
+                className="col-span-2 inline-flex h-11 min-h-[44px] max-w-full items-center justify-center gap-2 rounded-[2px] border border-[#EA4335] bg-gradient-to-r from-[#FFFFFF] via-[#FEE2E2] to-[#FECACA] px-3.5 text-xs font-semibold tracking-wide text-[#B91C1C] transition-opacity hover:opacity-95 sm:col-span-1 sm:justify-start sm:px-4"
               >
                 <Mail className="h-4 w-4 shrink-0" />
                 <span className="truncate">{contactEmail}</span>
@@ -243,9 +247,9 @@ export function HeroSection({ settings }) {
           initial={{ opacity: 0, y: 26, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.72, delay: 0.16, ease: EDITORIAL_EASE }}
-          className="flex min-w-0 justify-center md:col-span-5 md:justify-end"
+          className="order-1 flex min-w-0 justify-center md:order-2 md:col-span-5 md:justify-end"
         >
-          <FloatingPortraitFrame className="w-full max-w-[280px] sm:max-w-[320px] md:max-w-full lg:max-w-[350px]">
+          <FloatingPortraitFrame className="w-full max-w-[230px] sm:max-w-[280px] md:max-w-full lg:max-w-[350px]">
             <img
               src={portraitUrl}
               alt={settings?.profileImage?.alt || 'Sarthak Bhatnagar portrait'}

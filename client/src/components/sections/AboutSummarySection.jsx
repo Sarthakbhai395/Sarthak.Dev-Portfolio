@@ -41,27 +41,27 @@ export function AboutSummarySection({ settings, compact = true }) {
         />
 
         <MotionReveal>
-          <div className="grid grid-cols-1 items-stretch gap-6 sm:gap-8 md:grid-cols-12">
+          <div className="grid grid-cols-1 items-stretch gap-5 sm:gap-8 md:grid-cols-12">
             <div className="min-w-0 md:col-span-5 lg:col-span-4">
               <SpotlightCard className="h-full" hoverY={-3}>
-                <div className="editorial-surface flex h-full flex-col justify-between p-5 sm:p-6">
+                <div className="editorial-surface flex h-full flex-col justify-between p-4 sm:p-6">
                   <div className="overflow-hidden border border-charcoal-700 bg-charcoal-950">
                     <img
                       src={profileImageUrl}
                       alt={settings?.profileImage?.alt || settings?.fullName || 'Sarthak Bhatnagar'}
-                      className="block aspect-[4/5] w-full object-cover object-top transition-transform duration-700 group-hover/spotlight:scale-[1.03]"
+                      className="block aspect-square w-full object-cover object-top transition-transform duration-700 group-hover/spotlight:scale-[1.03] sm:aspect-[4/5]"
                       loading="lazy"
                     />
                   </div>
 
-                  <div className="mt-5 grid grid-cols-2 gap-4 border-t border-charcoal-700 pt-4 font-mono text-xs">
-                    <div>
+                  <div className="mt-4 grid grid-cols-2 divide-x divide-charcoal-700 border-t border-charcoal-700 pt-3.5 font-mono text-xs sm:mt-5 sm:pt-4">
+                    <div className="pr-3">
                       <span className="block text-[10px] uppercase tracking-wider text-bone-500">
                         Experience
                       </span>
                       <span className="text-bone-100">~2 Years</span>
                     </div>
-                    <div>
+                    <div className="pl-3">
                       <span className="block text-[10px] uppercase tracking-wider text-bone-500">
                         Location
                       </span>
@@ -74,7 +74,7 @@ export function AboutSummarySection({ settings, compact = true }) {
 
             <div className="min-w-0 md:col-span-7 lg:col-span-8">
               <SpotlightCard className="h-full" hoverY={-3}>
-                <div className="editorial-surface flex h-full flex-col justify-between gap-6 p-5 sm:gap-8 sm:p-6 lg:p-8">
+                <div className="editorial-surface flex h-full flex-col justify-between gap-5 p-4 sm:gap-8 sm:p-6 lg:p-8">
                   <div className="space-y-4 text-sm leading-relaxed text-bone-200 sm:text-base">
                     <p>{settings?.aboutBio || IDENTITY_DEFAULTS.summary}</p>
                     <p className="text-sm leading-relaxed text-bone-400">

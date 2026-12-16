@@ -60,7 +60,7 @@ export function ProcessSection({ settings }) {
               <motion.div
                 whileHover={reducedMotion ? undefined : { backgroundColor: '#121519', y: -2 }}
                 transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                className="group relative w-full space-y-4 overflow-hidden bg-charcoal-950 p-5 sm:p-6"
+                className="group relative w-full space-y-2.5 overflow-hidden bg-charcoal-950 p-4 sm:space-y-4 sm:p-6"
               >
                 {!reducedMotion && (
                   <span

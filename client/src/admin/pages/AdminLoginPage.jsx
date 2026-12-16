@@ -1,21 +1,17 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { motion } from 'framer-motion';
-import { ArrowLeft, Eye, EyeOff, Lock, ShieldCheck, Terminal } from 'lucide-react';
-import { DevLogo } from '@/components/ui/DevLogo';
+import { ArrowLeft, Eye, EyeOff } from 'lucide-react';
 import { clearAuthError, fetchCurrentUser, loginAdmin } from '@/store/slices/authSlice';
-import { Button } from '@/components/ui/Button';
 import { SeoHead } from '@/components/seo/SeoHead';
-import { useMotionPreference } from '@/hooks/useMotionPreference';
 
-const SILK_EASE = [0.16, 1, 0.3, 1];
+const ROBOT_IMAGE_URL =
+  'https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/3fd6651e-dc6b-4339-a93a-fb627c0109e0.png';
 
 export default function AdminLoginPage() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const location = useLocation();
-  const { reducedMotion } = useMotionPreference();
   const { user, checked, status, error } = useSelector((state) => state.auth);
 
   const [email, setEmail] = useState('');
@@ -23,6 +19,8 @@ export default function AdminLoginPage() {
   const [showPassword, setShowPassword] = useState(false);
 
   const destination = location.state?.from?.pathname || '/admin';
+  const isSubmitting = status === 'loading';
+  const canSubmit = Boolean(email.trim() && password) && !isSubmitting;
 
   useEffect(() => {
     if (!checked && status !== 'loading') {
@@ -51,226 +49,360 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-charcoal-950 px-4 py-10 text-bone-100 sm:px-6 sm:py-12">
+    <div className="v3d-auth-shell grid min-h-screen grid-cols-1 bg-[#090909] text-white md:grid-cols-2">
       <SeoHead title="Admin Sign In" noIndex />
 
-      {/* Cyber coordinate grid + ambient glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-0 overflow-hidden select-none"
-      >
-        <div
-          className="absolute inset-0 opacity-[0.16]"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, rgba(213, 244, 91, 0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(213, 244, 91, 0.14) 1px, transparent 1px)',
-            backgroundSize: '40px 40px',
-            maskImage: 'radial-gradient(ellipse 75% 75% at 50% 45%, #000 35%, transparent 100%)',
-            WebkitMaskImage:
-              'radial-gradient(ellipse 75% 75% at 50% 45%, #000 35%, transparent 100%)',
-          }}
-        />
-        <div className="absolute left-1/2 top-1/3 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-lime-accent/10 blur-[110px]" />
-        {!reducedMotion && (
-          <motion.div
-            animate={{ y: ['-15%', '115%'] }}
-            transition={{ duration: 7.5, repeat: Infinity, ease: 'linear' }}
-            className="absolute inset-x-0 h-px bg-gradient-to-r from-transparent via-lime-accent/35 to-transparent"
-          />
-        )}
-      </div>
+      <style>{`
+        .v3d-auth-shell {
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        @keyframes v3dRise {
+          from {
+            opacity: 0;
+            transform: translateY(16px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        @keyframes v3dSceneFade {
+          from {
+            opacity: 0;
+            transform: translateY(22px) scale(0.985);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+          }
+        }
+        @keyframes v3dPop {
+          0% {
+            opacity: 0;
+            transform: scale(0.9);
+          }
+          70% {
+            opacity: 1;
+            transform: scale(1.03);
+          }
+          100% {
+            opacity: 1;
+            transform: scale(1);
+          }
+        }
+        .v3d-rise-1 {
+          animation: v3dRise 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+        }
+        .v3d-rise-2 {
+          animation: v3dRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+        }
+        .v3d-rise-3 {
+          animation: v3dRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+        }
+        .v3d-headline-in {
+          animation: v3dRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+        }
+        .v3d-pop-in {
+          animation: v3dPop 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.75s both;
+        }
+        .v3d-scene-in {
+          animation: v3dSceneFade 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .v3d-rise-1,
+          .v3d-rise-2,
+          .v3d-rise-3,
+          .v3d-headline-in,
+          .v3d-pop-in,
+          .v3d-scene-in {
+            animation: none !important;
+          }
+        }
+      `}</style>
 
-      <motion.div
-        initial={reducedMotion ? false : { opacity: 0, y: 18, scale: 0.985 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.45, ease: SILK_EASE }}
-        className="relative z-10 mx-auto w-full max-w-lg space-y-5"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider">
+      {/* Left: Near-Black Auth Panel (#090909) */}
+      <main className="flex min-h-screen flex-col justify-between bg-[#090909] px-6 py-7 sm:px-10 md:px-12 lg:px-16">
+        {/* Header */}
+        <header className="v3d-rise-1 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2.5">
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 32 32"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="v3dFlame" x1="6" y1="3" x2="26" y2="29" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#F29AD9" />
+                  <stop offset="50%" stopColor="#E98AE0" />
+                  <stop offset="100%" stopColor="#8B5CF6" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M17.4 3.2C17.4 3.2 22.8 8.4 22.8 14.1C22.8 16.5 21.8 18.4 20.5 19.7C21.2 18.2 21.1 16.2 19.8 14.8C19.8 14.8 19.5 17.6 17.1 19.3C14.7 21 13.7 23.2 14.5 25.4C11.3 24.1 9.2 21.1 9.2 17.4C9.2 12.6 13.1 8.5 17.4 3.2Z"
+                fill="url(#v3dFlame)"
+              />
+              <path
+                d="M16.2 15.2C18.7 17.4 20.6 20.4 19.7 24.2C19.1 26.7 17.1 28.4 14.9 28.8C18.9 28.9 23.2 25.9 23.2 21C23.2 17.6 20.4 14.7 16.2 15.2Z"
+                fill="url(#v3dFlame)"
+                opacity="0.7"
+              />
+            </svg>
+            <span className="text-[19px] tracking-tight text-white">
+              <strong className="font-semibold">Sarthak</strong>
+              <span className="font-light text-white/80">CMS</span>
+            </span>
+          </div>
+
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-bone-400 transition-colors hover:text-lime-accent"
+            className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-[#0d0d0f] px-3 py-1.5 text-xs font-normal text-white/75 transition-colors hover:border-[#E98AE0]/50 hover:text-[#F29AD9]"
           >
-            <ArrowLeft className="h-3.5 w-3.5" /> Return to Portfolio
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>Portfolio</span>
           </Link>
-          <span className="inline-flex items-center gap-1.5 text-lime-accent">
-            <span className="relative flex h-2 w-2">
-              {!reducedMotion && (
-                <motion.span
-                  animate={{ scale: [1, 1.9, 1], opacity: [0.75, 0, 0.75] }}
-                  transition={{ duration: 2.1, repeat: Infinity, ease: 'easeInOut' }}
-                  className="absolute inset-0 rounded-full bg-lime-accent"
-                />
-              )}
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-lime-accent" />
-            </span>
-            SECURE_SHELL // READY
-          </span>
-        </div>
+        </header>
 
-        {/* Terminal Auth Shell Container */}
-        <div className="relative overflow-hidden rounded-[2px] border border-charcoal-600 bg-charcoal-900/95 shadow-[0_24px_70px_rgba(0,0,0,0.7)] backdrop-blur-md">
-          {/* Top corner crosshair brackets */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute left-0 top-0 z-20 h-3.5 w-3.5 border-l-2 border-t-2 border-lime-accent"
-          />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute right-0 top-0 z-20 h-3.5 w-3.5 border-r-2 border-t-2 border-lime-accent"
-          />
-
-          {/* Terminal Chrome Header */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-charcoal-700 bg-charcoal-950/95 px-4 py-2.5 sm:px-5">
-            <div className="flex items-center gap-2.5">
-              <span className="flex items-center gap-1.5" aria-hidden="true">
-                <span className="h-2.5 w-2.5 rounded-full bg-red-500/80" />
-                <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
-                <span className="h-2.5 w-2.5 rounded-full bg-lime-accent/90" />
-              </span>
-              <span className="truncate font-mono text-[11px] text-bone-300">
-                root@sarthak.dev :: ~/admin/auth
-              </span>
-            </div>
-            <span className="rounded-[2px] border border-lime-accent/35 bg-lime-accent/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-lime-accent">
-              AUTH_GATE
-            </span>
+        {/* Form Container */}
+        <div className="mx-auto my-auto w-full max-w-[390px] py-10">
+          <div className="v3d-rise-2 mb-7 space-y-2">
+            <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#E98AE0]">
+              Welcome!
+            </p>
+            <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-[27px]">
+              Admin CMS Sign In
+            </h1>
+            <p className="text-sm font-normal text-white/55">
+              Sign in with your administrator email and password to access the Sarthak.Dev CMS.
+            </p>
           </div>
 
-          <div className="space-y-6 p-5 sm:p-8">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between gap-3">
-                <DevLogo size="md" subtitle="ADMIN CONTROL NODE" highlight />
-                <ShieldCheck className="hidden h-5 w-5 shrink-0 text-lime-accent/80 sm:block" />
+          <form onSubmit={handleSubmit} className="v3d-rise-3 space-y-4">
+            {error && (
+              <div
+                role="alert"
+                className="rounded-lg border border-[#F29AD9]/35 bg-[#E98AE0]/10 px-3.5 py-2.5 text-xs leading-relaxed text-[#F8C4EA]"
+              >
+                {error}
               </div>
+            )}
 
-              <div className="space-y-1.5 border-l-2 border-lime-accent/70 pl-3.5">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-lime-accent">
-                  &gt; INIT_SESSION --MODE=DIRECT_CREDENTIALS
-                </p>
-                <h1 className="font-display text-2xl font-semibold text-bone-50">
-                  Admin CMS Sign In
-                </h1>
-                <p className="text-xs leading-relaxed text-bone-400 sm:text-sm">
-                  Direct encrypted credential authentication only. Third-party OAuth providers are
-                  disabled.
-                </p>
-              </div>
-
-              {/* Cyber Telemetry Strip */}
-              <div className="grid grid-cols-3 gap-2 rounded-[2px] border border-charcoal-700/80 bg-charcoal-950/90 p-2.5 font-mono text-[10px] text-bone-400">
-                <div className="truncate">
-                  <span className="block text-bone-500">PROTOCOL</span>
-                  <span className="text-lime-accent">JWT + CSRF</span>
-                </div>
-                <div className="truncate border-x border-charcoal-800 px-2">
-                  <span className="block text-bone-500">OAUTH_3P</span>
-                  <span className="text-bone-200">DISABLED</span>
-                </div>
-                <div className="truncate pl-1">
-                  <span className="block text-bone-500">GUARD</span>
-                  <span className="text-lime-accent">RATE_LIMIT</span>
-                </div>
-              </div>
+            <div className="space-y-1.5">
+              <label
+                htmlFor="admin-email"
+                className="block text-[13px] font-medium text-white/85"
+              >
+                Admin Email
+              </label>
+              <input
+                id="admin-email"
+                type="email"
+                required
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="admin@sarthak.dev"
+                className="h-11 w-full rounded-lg border border-white/10 bg-[#080808] px-3.5 text-sm text-white placeholder:text-white/30 transition-all focus:border-[#E98AE0] focus:outline-none focus:ring-2 focus:ring-[#E98AE0]/25"
+              />
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="space-y-1.5">
-                <label
-                  htmlFor="admin-email"
-                  className="flex items-center justify-between font-mono text-xs text-bone-300"
-                >
-                  <span>Admin Email</span>
-                  <span className="text-[10px] text-lime-accent/75">USER_ID</span>
-                </label>
-                <div className="relative">
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 font-mono text-xs text-lime-accent"
-                  >
-                    $&gt;
-                  </span>
-                  <input
-                    id="admin-email"
-                    type="email"
-                    required
-                    autoComplete="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="sarthakbhatnagar2005@gmail.com"
-                    className="h-11 w-full rounded-[2px] border border-charcoal-700 bg-charcoal-950 pl-9 pr-3.5 font-mono text-sm text-bone-100 placeholder:text-bone-500 transition-colors focus:border-lime-accent focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-1.5">
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
                 <label
                   htmlFor="admin-password"
-                  className="flex items-center justify-between font-mono text-xs text-bone-300"
+                  className="block text-[13px] font-medium text-white/85"
                 >
-                  <span>Password</span>
-                  <span className="text-[10px] text-lime-accent/75">SECRET_KEY</span>
+                  Password
                 </label>
-                <div className="relative">
-                  <Lock
-                    aria-hidden="true"
-                    className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-lime-accent"
-                  />
-                  <input
-                    id="admin-password"
-                    type={showPassword ? 'text' : 'password'}
-                    required
-                    autoComplete="current-password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Enter your password"
-                    className="h-11 w-full rounded-[2px] border border-charcoal-700 bg-charcoal-950 pl-9 pr-11 font-mono text-sm text-bone-100 placeholder:text-bone-500 transition-colors focus:border-lime-accent focus:outline-none"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword((v) => !v)}
-                    aria-label={showPassword ? 'Hide secret key' : 'Reveal secret key'}
-                    className="absolute right-2.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-[2px] text-bone-400 transition-colors hover:bg-charcoal-850 hover:text-lime-accent"
-                  >
-                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                  </button>
-                </div>
+                <span className="text-xs font-normal text-[#F29AD9] underline underline-offset-4 opacity-90">
+                  Authorized admins only
+                </span>
               </div>
-
-              {error && (
-                <motion.div
-                  initial={reducedMotion ? false : { opacity: 0, y: -4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  role="alert"
-                  className="rounded-[2px] border border-red-500/45 bg-red-500/10 px-3.5 py-2.5 font-mono text-xs text-red-300"
+              <div className="relative">
+                <input
+                  id="admin-password"
+                  type={showPassword ? 'text' : 'password'}
+                  required
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••••••"
+                  className="h-11 w-full rounded-lg border border-white/10 bg-[#080808] pl-3.5 pr-11 text-sm text-white placeholder:text-white/30 transition-all focus:border-[#E98AE0] focus:outline-none focus:ring-2 focus:ring-[#E98AE0]/25"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Hide secret key' : 'Reveal secret key'}
+                  className="absolute inset-y-0 right-1 flex w-9 items-center justify-center rounded-md text-white/45 transition-colors hover:text-[#F29AD9]"
                 >
-                  [ACCESS_DENIED] {error}
-                </motion.div>
-              )}
-
-              <motion.div
-                whileHover={reducedMotion ? undefined : { y: -1 }}
-                whileTap={reducedMotion ? undefined : { scale: 0.99 }}
-              >
-                <Button
-                  type="submit"
-                  variant="primary"
-                  className="min-h-[46px] w-full font-mono text-xs font-bold uppercase tracking-wider"
-                  disabled={status === 'loading'}
-                >
-                  <Terminal className="h-4 w-4" />
-                  {status === 'loading' ? 'Authenticating Session...' : 'Sign In to Dashboard'}
-                </Button>
-              </motion.div>
-            </form>
-
-            <div className="space-y-1.5 border-t border-charcoal-700 pt-4 font-mono text-[11px] text-bone-500">
-              <p>&gt; Root accounts provisioned securely via database seed only.</p>
-              <p>&gt; HTTP-only session cookies + double-submit CSRF active.</p>
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
             </div>
+
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className={`mt-2 flex h-11 w-full items-center justify-center rounded-lg border text-sm font-medium transition-all duration-200 ${
+                canSubmit
+                  ? 'border-[#E98AE0]/60 bg-gradient-to-r from-[#E98AE0] via-[#D977D8] to-[#9E6BF5] text-[#090909] font-semibold shadow-[0_8px_28px_rgba(233,138,224,0.28)] hover:brightness-105 active:scale-[0.99]'
+                  : 'border-white/10 bg-[#141416] text-white/55 hover:border-white/20 hover:text-white/80'
+              } disabled:cursor-not-allowed disabled:opacity-60`}
+            >
+              {isSubmitting ? 'Signing In...' : 'Sign In to Dashboard'}
+            </button>
+          </form>
+
+          <p className="v3d-rise-3 mt-6 text-center text-xs text-white/45">
+            Protected CMS session ·{' '}
+            <Link to="/contact" className="font-medium text-[#F29AD9] underline underline-offset-4 hover:text-white">
+              Return to site
+            </Link>
+          </p>
+        </div>
+
+        {/* Footer */}
+        <footer className="v3d-rise-1 flex items-center justify-between text-[11px] text-white/35">
+          <span>Sarthak.Dev Portfolio CMS</span>
+          <span>HTTPS · JWT + CSRF</span>
+        </footer>
+      </main>
+
+      {/* Right: Black-to-Deep-Violet Showcase (Hidden on Phone) */}
+      <aside
+        aria-hidden="true"
+        className="relative hidden overflow-hidden md:flex md:flex-col md:justify-between"
+        style={{
+          background:
+            'linear-gradient(180deg, #050507 0%, #0d0618 45%, #230d3e 78%, #3a1163 100%)',
+        }}
+      >
+        {/* Top Glowing Headline + Pill */}
+        <div className="relative z-10 px-10 pt-12 lg:px-14 lg:pt-14">
+          <h2 className="v3d-headline-in max-w-md text-[28px] font-medium leading-[1.2] tracking-tight text-white lg:text-[31px]">
+            Full Stack CMS.{' '}
+            <span className="block bg-gradient-to-r from-[#F29AD9] via-[#E98AE0] to-[#C084FC] bg-clip-text text-transparent">
+              engineered for control.
+            </span>
+          </h2>
+
+          <div className="v3d-pop-in mt-5 inline-flex items-center gap-2.5">
+            <svg width="10" height="12" viewBox="0 0 10 12" fill="none">
+              <path d="M1 1L9 6L1 11V1Z" fill="#E98AE0" />
+            </svg>
+            <span className="inline-flex items-center rounded-full bg-gradient-to-r from-[#E98AE0] to-[#9E6BF5] px-4 py-1.5 text-xs font-semibold tracking-wide text-[#090909] shadow-[0_6px_24px_rgba(233,138,224,0.35)]">
+              Admin Workspace
+            </span>
           </div>
         </div>
-      </motion.div>
+
+        {/* Showcase SVG Scene */}
+        <div className="v3d-scene-in relative flex flex-1 items-center justify-center overflow-hidden">
+          <svg
+            viewBox="0 0 421 1200"
+            className="h-full w-full max-h-[760px]"
+            preserveAspectRatio="xMidYMid slice"
+          >
+            <defs>
+              <radialGradient id="floorGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#E98AE0" stopOpacity="0.45" />
+                <stop offset="55%" stopColor="#9333EA" stopOpacity="0.18" />
+                <stop offset="100%" stopColor="#3a1163" stopOpacity="0" />
+              </radialGradient>
+              <linearGradient id="pedestalBody" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#121218" />
+                <stop offset="35%" stopColor="#272734" />
+                <stop offset="65%" stopColor="#181822" />
+                <stop offset="100%" stopColor="#0b0b10" />
+              </linearGradient>
+              <linearGradient id="pedestalRim" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#6D28D9" />
+                <stop offset="50%" stopColor="#E98AE0" />
+                <stop offset="100%" stopColor="#6D28D9" />
+              </linearGradient>
+              <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#E98AE0" stopOpacity="0.25" />
+                <stop offset="50%" stopColor="#F29AD9" stopOpacity="0.95" />
+                <stop offset="100%" stopColor="#E98AE0" stopOpacity="0.25" />
+              </linearGradient>
+              <filter id="pinkGlow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            {/* Giant ghosted "3D" outline behind */}
+            <text
+              x="210.5"
+              y="430"
+              textAnchor="middle"
+              fontSize="210"
+              fontWeight="700"
+              fill="none"
+              stroke="rgba(233, 138, 224, 0.08)"
+              strokeWidth="2"
+              letterSpacing="-8"
+            >
+              3D
+            </text>
+
+            {/* Soft magenta floor glow */}
+            <ellipse cx="216.5" cy="560" rx="180" ry="48" fill="url(#floorGlow)" />
+
+            {/* Back half of the pink orbit ellipse (drawn first) */}
+            <path
+              d="M 86.5 462 A 130 28 0 0 1 346.5 462"
+              fill="none"
+              stroke="url(#ringGrad)"
+              strokeWidth="1.6"
+              opacity="0.55"
+            />
+
+            {/* Dark chrome cylindrical pedestal with magenta rim light */}
+            <path
+              d="M 152.5 468 L 152.5 524 C 152.5 538 280.5 538 280.5 524 L 280.5 468 Z"
+              fill="url(#pedestalBody)"
+            />
+            <ellipse
+              cx="216.5"
+              cy="468"
+              rx="64"
+              ry="14"
+              fill="#191923"
+              stroke="url(#pedestalRim)"
+              strokeWidth="2"
+            />
+
+            {/* Iridescent Toy Robot: 96 wide, bottom-anchored at y=470, centred at x=216.5 */}
+            <image
+              href={ROBOT_IMAGE_URL}
+              x="168.5"
+              y="342"
+              width="96"
+              height="128"
+              preserveAspectRatio="xMidYMax meet"
+            />
+
+            {/* Front half of the pink orbit ellipse (drawn after robot & pedestal) */}
+            <path
+              d="M 346.5 462 A 130 28 0 0 1 86.5 462"
+              fill="none"
+              stroke="url(#ringGrad)"
+              strokeWidth="2"
+              filter="url(#pinkGlow)"
+            />
+
+            {/* Glowing pink dot on the front orbit */}
+            <circle cx="288" cy="485" r="5" fill="#F29AD9" filter="url(#pinkGlow)" />
+            <circle cx="288" cy="485" r="2.2" fill="#FFFFFF" />
+          </svg>
+        </div>
+      </aside>
     </div>
   );
 }
