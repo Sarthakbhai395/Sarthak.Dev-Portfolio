@@ -1,6 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
+import { AnimatePresence, motion } from 'framer-motion';
+import gsap from 'gsap';
 import {
   Briefcase,
   ExternalLink,
@@ -45,6 +47,52 @@ export function AdminLayout() {
   const navigate = useNavigate();
   const user = useSelector((state) => state.auth.user);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const mobileDrawerRef = useRef(null);
+
+  useEffect(() => {
+    if (!sidebarOpen) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleEsc = (e) => {
+      if (e.key === 'Escape') setSidebarOpen(false);
+    };
+    window.addEventListener('keydown', handleEsc);
+
+    let ctx;
+    if (
+      mobileDrawerRef.current &&
+      typeof window !== 'undefined' &&
+      !navigator.userAgent.includes('jsdom')
+    ) {
+      ctx = gsap.context(() => {
+        gsap.fromTo(
+          '[data-admin-rail]',
+          { scaleY: 0 },
+          { scaleY: 1, duration: 0.5, ease: 'expo.out', transformOrigin: 'top center' }
+        );
+        gsap.fromTo(
+          '[data-admin-nav-item]',
+          { x: -20, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.36,
+            stagger: 0.03,
+            delay: 0.06,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          }
+        );
+      }, mobileDrawerRef);
+    }
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleEsc);
+      if (ctx) ctx.revert();
+    };
+  }, [sidebarOpen]);
 
   const handleLogout = async () => {
     await dispatch(logoutAdmin());
@@ -76,6 +124,7 @@ export function AdminLayout() {
                 key={item.to}
                 to={item.to}
                 end={item.end}
+                data-admin-nav-item
                 onClick={() => setSidebarOpen(false)}
                 className={({ isActive }) =>
                   cn(
@@ -126,17 +175,39 @@ export function AdminLayout() {
         {navContent}
       </aside>
 
-      {sidebarOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div className="w-64 border-r border-charcoal-700 bg-charcoal-900 p-4">
-            {navContent}
-          </div>
-          <div
-            className="flex-1 bg-charcoal-950/80"
-            onClick={() => setSidebarOpen(false)}
-          />
-        </div>
-      )}
+      <AnimatePresence>
+        {sidebarOpen && (
+          <>
+            <motion.div
+              key="admin-drawer-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.24, ease: 'easeOut' }}
+              onClick={() => setSidebarOpen(false)}
+              aria-hidden="true"
+              className="fixed inset-0 z-50 bg-charcoal-950/80 backdrop-blur-sm lg:hidden"
+            />
+            <motion.aside
+              key="admin-drawer-panel"
+              ref={mobileDrawerRef}
+              initial={{ x: '-100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '-100%' }}
+              transition={{ type: 'spring', stiffness: 330, damping: 32, mass: 0.85 }}
+              aria-label="Admin mobile sidebar"
+              className="fixed inset-y-0 left-0 z-50 w-64 overflow-y-auto border-r border-charcoal-700 bg-charcoal-900 p-4 shadow-[16px_0_48px_rgba(0,0,0,0.85)] lg:hidden"
+            >
+              <span
+                data-admin-rail
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 w-[2px] bg-gradient-to-b from-lime-accent via-lime-accent/50 to-transparent"
+              />
+              {navContent}
+            </motion.aside>
+          </>
+        )}
+      </AnimatePresence>
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex h-14 items-center justify-between gap-2 border-b border-charcoal-700 bg-charcoal-950/90 px-4 sm:px-5 lg:px-8">
