@@ -225,7 +225,7 @@ function VaeroxPhonePreview({ reducedMotion }) {
         />
 
         {/* Obsidian & brushed gold phone bezel */}
-        <div className="relative w-[228px] overflow-hidden rounded-[2rem] border border-[#D4AF37]/45 bg-[#090806] p-2 shadow-[0_24px_60px_rgba(0,0,0,0.75)] ring-1 ring-white/5">
+        <div className="relative w-[208px] overflow-hidden rounded-[2rem] border border-[#D4AF37]/45 bg-[#090806] p-2 shadow-[0_24px_60px_rgba(0,0,0,0.75)] ring-1 ring-white/5 sm:w-[228px]">
           {/* Top speaker notch */}
           <div className="mx-auto mb-1.5 flex h-3 w-16 items-center justify-center rounded-full bg-black/90 ring-1 ring-[#D4AF37]/20">
             <span className="h-1 w-6 rounded-full bg-[#2B261B]" />
@@ -452,7 +452,7 @@ export function VaeroxFreelanceShowcase() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex w-full flex-wrap items-center gap-3 lg:w-auto">
             <span className="hidden rounded-full border border-white/10 bg-[#110F0C] px-3 py-1.5 font-mono text-[11px] text-[#C9C1B0] sm:inline-flex">
               vaerox-dmzp.vercel.app
             </span>
@@ -461,7 +461,7 @@ export function VaeroxFreelanceShowcase() {
               href={VAEROX_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/cta relative inline-flex min-h-[42px] items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-[#F3D999] via-[#D4AF37] to-[#B68D2E] px-5 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#0A0806] shadow-[0_8px_28px_rgba(212,175,55,0.28)] transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
+              className="group/cta relative inline-flex min-h-[44px] w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-[#F3D999] via-[#D4AF37] to-[#B68D2E] px-5 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#0A0806] shadow-[0_8px_28px_rgba(212,175,55,0.28)] transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98] sm:w-auto"
             >
               {!reducedMotion && (
                 <motion.span
@@ -483,14 +483,14 @@ export function VaeroxFreelanceShowcase() {
         </div>
 
         {/* Main Showcase Stage: Animated Banners + 3D Actual Screenshot Phone */}
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-center gap-7 sm:gap-8 lg:grid-cols-12">
           {/* Left 8 cols: Animated Widescreen Banner Stage */}
-          <div className="space-y-4 lg:col-span-8">
+          <div className="min-w-0 space-y-3.5 sm:space-y-4 lg:col-span-8">
             <div
               onMouseEnter={() => setIsPaused(true)}
               onPointerMove={handleBannerPointerMove}
               onPointerLeave={handleBannerPointerLeave}
-              className="relative aspect-[16/10] w-full overflow-hidden rounded-sm border border-[#D4AF37]/30 bg-[#0D0B08] shadow-[0_18px_50px_rgba(0,0,0,0.65)] sm:aspect-[16/9]"
+              className="relative aspect-[4/3] min-h-[270px] w-full overflow-hidden rounded-sm border border-[#D4AF37]/30 bg-[#0D0B08] shadow-[0_18px_50px_rgba(0,0,0,0.65)] sm:aspect-[16/9] sm:min-h-0"
             >
               <AnimatePresence mode="wait">
                 <motion.div
@@ -582,13 +582,13 @@ export function VaeroxFreelanceShowcase() {
                 ))}
 
               {/* Top Banner Slide Index & Live Atelier Label */}
-              <div className="absolute inset-x-4 top-4 z-10 flex items-center justify-between sm:inset-x-6 sm:top-5">
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/40 bg-black/55 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#F5DC9A] backdrop-blur-sm">
-                  <Sparkles className="h-3 w-3 text-[#D4AF37]" />
-                  {activeSlide.badge}
+              <div className="absolute inset-x-3 top-3 z-10 flex items-center justify-between gap-2 sm:inset-x-6 sm:top-5">
+                <span className="inline-flex max-w-[72%] items-center gap-1.5 truncate rounded-full border border-[#D4AF37]/40 bg-black/55 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-[#F5DC9A] backdrop-blur-sm sm:max-w-none sm:gap-2 sm:px-3 sm:text-[10px] sm:tracking-[0.2em]">
+                  <Sparkles className="h-3 w-3 shrink-0 text-[#D4AF37]" />
+                  <span className="truncate">{activeSlide.badge}</span>
                 </span>
 
-                <span className="rounded-full border border-white/15 bg-black/60 px-2.5 py-1 font-mono text-[11px] tracking-widest text-[#F5DC9A] backdrop-blur-sm">
+                <span className="shrink-0 rounded-full border border-white/15 bg-black/60 px-2 py-1 font-mono text-[10px] tracking-widest text-[#F5DC9A] backdrop-blur-sm sm:px-2.5 sm:text-[11px]">
                   {activeSlide.index} / 03
                 </span>
               </div>
@@ -598,7 +598,7 @@ export function VaeroxFreelanceShowcase() {
                 type="button"
                 onClick={goPrev}
                 aria-label="Previous VÆROX banner"
-                className="absolute left-3 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#D4AF37]/40 bg-black/60 text-[#F5DC9A] backdrop-blur-sm transition-all hover:scale-105 hover:border-[#F5DC9A] hover:bg-black/85 sm:left-4 sm:h-10 sm:w-10"
+                className="absolute left-2.5 top-[38%] z-20 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#D4AF37]/40 bg-black/60 text-[#F5DC9A] backdrop-blur-sm transition-all hover:scale-105 hover:border-[#F5DC9A] hover:bg-black/85 sm:left-4 sm:top-1/2 sm:h-10 sm:w-10"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -606,13 +606,13 @@ export function VaeroxFreelanceShowcase() {
                 type="button"
                 onClick={goNext}
                 aria-label="Next VÆROX banner"
-                className="absolute right-3 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#D4AF37]/40 bg-black/60 text-[#F5DC9A] backdrop-blur-sm transition-all hover:scale-105 hover:border-[#F5DC9A] hover:bg-black/85 sm:right-4 sm:h-10 sm:w-10"
+                className="absolute right-2.5 top-[38%] z-20 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#D4AF37]/40 bg-black/60 text-[#F5DC9A] backdrop-blur-sm transition-all hover:scale-105 hover:border-[#F5DC9A] hover:bg-black/85 sm:right-4 sm:top-1/2 sm:h-10 sm:w-10"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
 
               {/* Animated Slide Copy Overlay */}
-              <div className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-7">
+              <div className="absolute inset-x-0 bottom-0 z-10 p-3.5 sm:p-7">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeSlide.id}
@@ -620,12 +620,12 @@ export function VaeroxFreelanceShowcase() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={reducedMotion ? undefined : { opacity: 0, y: -10 }}
                     transition={{ duration: 0.48, ease: EDITORIAL_EASE }}
-                    className="max-w-lg space-y-2.5"
+                    className="max-w-lg space-y-1.5 sm:space-y-2.5"
                   >
-                    <h4 className="bg-gradient-to-r from-[#FFF7DF] via-[#E5C158] to-[#D4AF37] bg-clip-text font-display text-xl font-bold uppercase tracking-tight text-transparent sm:text-3xl">
+                    <h4 className="bg-gradient-to-r from-[#FFF7DF] via-[#E5C158] to-[#D4AF37] bg-clip-text font-display text-lg font-bold uppercase leading-tight tracking-tight text-transparent sm:text-3xl">
                       {activeSlide.headline}
                     </h4>
-                    <p className="text-xs leading-relaxed text-[#E3DAC6] sm:text-sm">
+                    <p className="line-clamp-2 text-[11px] leading-relaxed text-[#E3DAC6] sm:line-clamp-none sm:text-sm">
                       {activeSlide.subtitle}
                     </p>
                     <div className="pt-1.5">
@@ -675,7 +675,7 @@ export function VaeroxFreelanceShowcase() {
             </div>
 
             {/* Interactive 3-Banner Thumbnail Selector Strip */}
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-3 gap-2 sm:gap-3">
               {HERO_SLIDES.map((slide, idx) => {
                 const isActive = idx === activeIndex;
                 return (
@@ -697,8 +697,8 @@ export function VaeroxFreelanceShowcase() {
                         loading="lazy"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
-                      <div className="absolute inset-x-2.5 bottom-2 flex items-center justify-between">
-                        <span className="truncate font-mono text-[10px] font-medium uppercase tracking-wider text-[#F5DC9A]">
+                      <div className="absolute inset-x-1.5 bottom-1.5 flex items-center justify-between sm:inset-x-2.5 sm:bottom-2">
+                        <span className="truncate font-mono text-[9px] font-medium uppercase tracking-wider text-[#F5DC9A] sm:text-[10px]">
                           {slide.thumbLabel}
                         </span>
                         <span className="hidden font-mono text-[10px] text-[#D4AF37]/80 sm:inline">
