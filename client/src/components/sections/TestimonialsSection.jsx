@@ -1,5 +1,6 @@
 import { Quote } from 'lucide-react';
 import { SectionHeader } from '@/components/ui/SectionHeader';
+import { VaeroxFreelanceShowcase } from '@/components/sections/VaeroxFreelanceShowcase';
 import {
   MotionReveal,
   SpotlightCard,
@@ -60,6 +61,8 @@ export function TestimonialsSection({ testimonials = [] }) {
             ))}
           </StaggerGrid>
         )}
+
+        <VaeroxFreelanceShowcase />
       </div>
     </section>
   );
